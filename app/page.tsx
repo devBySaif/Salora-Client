@@ -4,13 +4,13 @@ import { BookingSteps } from "@/components/booking-steps"
 import { Reviews } from "@/components/reviews"
 
 const categories = [
-  { name: "Haircut", image: "/categories/haircut.jpg" },
-  { name: "Beard Trim", image: "/categories/beard.jpg" },
-  { name: "Shave", image: "/categories/shave.jpg" },
-  { name: "Hair Styling", image: "/categories/hair-styling.jpg" },
-  { name: "Face & Skincare", image: "/categories/skincare.jpg" },
-  { name: "Kids Haircut", image: "/categories/kids.jpg" },
-  { name: "Groom Packages", image: "/categories/packages.jpg" },
+  { name: "Haircut & Styling", image: "/categories/haircut.jpg" },
+  { name: "Hair Coloring", image: "/categories/hair-styling.jpg" },
+  { name: "Hair Treatment", image: "/categories/beard.jpg" },
+  { name: "Facial & Skincare", image: "/categories/skincare.jpg" },
+  { name: "Makeup", image: "/categories/packages.jpg" },
+  { name: "Manicure & Pedicure", image: "/categories/shave.jpg" },
+  { name: "Spa & Massage", image: "/categories/packages.jpg" },
 ]
 
 const quickSearches = ["Haircut", "Beard Trim", "Shave", "Hair Styling", "Groom Packages"]

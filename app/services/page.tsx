@@ -6,18 +6,19 @@ import { useMemo, useState } from "react"
 
 const categoryNames = [
   "All",
-  "Haircut",
-  "Beard Trim",
-  "Shave",
-  "Hair Styling",
-  "Face & Skincare",
-  "Groom Packages",
+  "Haircut & Styling",
+  "Hair Coloring",
+  "Hair Treatment",
+  "Facial & Skincare",
+  "Makeup",
+  "Manicure & Pedicure",
+  "Spa & Massage",
 ]
 
 const services = [
   {
     name: "Classic Haircut",
-    category: "Haircut",
+    category: "Haircut & Styling",
     description: "A consultation, clean scissor or clipper cut and style.",
     price: 12,
     duration: "40 min",
@@ -25,7 +26,7 @@ const services = [
   },
   {
     name: "Haircut & Beard Combo",
-    category: "Haircut",
+    category: "Haircut & Styling",
     description: "A fresh cut with beard shaping in one visit.",
     price: 18,
     duration: "60 min",
@@ -33,7 +34,7 @@ const services = [
   },
   {
     name: "Beard Trim & Shape",
-    category: "Beard Trim",
+    category: "Haircut & Styling",
     description: "Sharp lines and an even length to suit your face.",
     price: 8,
     duration: "25 min",
@@ -41,7 +42,7 @@ const services = [
   },
   {
     name: "Hot Towel Shave",
-    category: "Shave",
+    category: "Hair Treatment",
     description: "Warm towels, rich lather and a close razor shave.",
     price: 10,
     duration: "30 min",
@@ -49,7 +50,7 @@ const services = [
   },
   {
     name: "Wash & Style",
-    category: "Hair Styling",
+    category: "Haircut & Styling",
     description: "Hair wash, blow-dry and styling for any occasion.",
     price: 9,
     duration: "30 min",
@@ -57,7 +58,7 @@ const services = [
   },
   {
     name: "Groom Package",
-    category: "Groom Packages",
+    category: "Spa & Massage",
     description: "Haircut, shave, face care and styling for your big day.",
     price: 45,
     duration: "120 min",
@@ -65,7 +66,7 @@ const services = [
   },
   {
     name: "Skin Care & Massage",
-    category: "Face & Skincare",
+    category: "Facial & Skincare",
     description: "A calming facial cleanse and relaxing massage.",
     price: 22,
     duration: "50 min",
@@ -73,7 +74,7 @@ const services = [
   },
   {
     name: "Kids Haircut",
-    category: "Haircut",
+    category: "Haircut & Styling",
     description: "A gentle, comfortable haircut for younger guests.",
     price: 7,
     duration: "25 min",
