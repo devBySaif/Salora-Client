@@ -88,6 +88,103 @@
 			"problemMatcher": [
 				"$tsc"
 			]
+		},
+		{
+			"label": "Install banner and category images",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\install-home-assets.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Refresh package category image",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\install-home-assets.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify home banner and categories",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Run Salora preview",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check local home page",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-I",
+				"http://localhost:3000"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Replace banner with reference image",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\install-home-assets.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify banner and category styling",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Build Salora client",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false,
+			"group": "build"
+		},
+		{
+			"label": "Verify build",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			],
+			"group": "build"
 		}
 	]
 }
