@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   CalendarClock,
   Camera,
@@ -16,11 +17,42 @@ import {
 import { useState } from "react"
 
 import { AuthHero } from "@/components/auth-hero"
+import { authClient } from "@/lib/auth-client"
 
 export function SignUpForm() {
+  const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [password, setPassword] = useState("")
   const [profileImageName, setProfileImageName] = useState("No file chosen")
+  const [feedback, setFeedback] = useState("")
+  const [submitting, setSubmitting] = useState(false)
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setFeedback("")
+    setSubmitting(true)
+
+    const formData = new FormData(event.currentTarget)
+    const name = String(formData.get("fullName") ?? "").trim()
+    const email = String(formData.get("email") ?? "").trim()
+    const passwordValue = String(formData.get("password") ?? "")
+
+    const { error } = await authClient.signUp.email({
+      name,
+      email,
+      password: passwordValue,
+    })
+
+    setSubmitting(false)
+
+    if (error) {
+      setFeedback(error.message || "Registration failed. Please try again.")
+      return
+    }
+
+    router.push("/customer")
+    router.refresh()
+  }
 
   return (
     <main className="grid min-h-svh bg-white md:grid-cols-2">
@@ -65,7 +97,7 @@ export function SignUpForm() {
             <span className="h-px flex-1 bg-[#e4e7ec]" />
           </div>
 
-          <form className="space-y-2.5" onSubmit={(event) => event.preventDefault()}>
+          <form className="space-y-2.5" onSubmit={handleSubmit}>
             <div>
               <label
                 htmlFor="fullName"
@@ -198,11 +230,18 @@ export function SignUpForm() {
               </div>
             </div>
 
+            {feedback && (
+              <p role="alert" className="text-[10px] text-[#b42318]">
+                {feedback}
+              </p>
+            )}
+
             <button
               type="submit"
+              disabled={submitting}
               className="h-10 w-full rounded-full bg-[#006c61] text-[13px] font-semibold text-white transition-colors hover:bg-[#00544c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006c61]"
             >
-              Create Account
+              {submitting ? "Creating account..." : "Create Account"}
             </button>
           </form>
 

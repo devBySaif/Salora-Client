@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import {
   CreditCard,
   Eye,
@@ -13,14 +14,47 @@ import {
 import { useState, type FormEvent } from "react"
 
 import { AuthHero } from "@/components/auth-hero"
+import { authClient } from "@/lib/auth-client"
 
 export function SignInForm() {
+  const router = useRouter()
   const [showPassword, setShowPassword] = useState(false)
   const [feedback, setFeedback] = useState("")
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    setFeedback("Sign-in is not connected yet.")
+    setFeedback("")
+    setSubmitting(true)
+
+    const formData = new FormData(event.currentTarget)
+    const email = String(formData.get("email") ?? "").trim()
+    const password = String(formData.get("password") ?? "")
+    const { error } = await authClient.signIn.email({
+      email,
+      password,
+      rememberMe: true,
+    })
+
+    if (error) {
+      setSubmitting(false)
+      setFeedback(error.message || "Sign-in failed. Please try again.")
+      return
+    }
+
+    const session = await authClient.getSession()
+    const user = session.data?.user
+
+    if (user?.isBlocked) {
+      await authClient.signOut()
+      setSubmitting(false)
+      setFeedback("Your account is blocked. Contact the Salora administrator.")
+      return
+    }
+
+    setSubmitting(false)
+    router.push(user?.role === "admin" ? "/admin" : "/customer")
+    router.refresh()
   }
 
   return (
@@ -130,9 +164,10 @@ export function SignInForm() {
 
             <button
               type="submit"
+              disabled={submitting}
               className="h-10 w-full rounded-full bg-[#006c61] text-[12px] font-semibold text-white transition-colors hover:bg-[#00544c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006c61]"
             >
-              Sign In
+              {submitting ? "Signing in..." : "Sign In"}
             </button>
           </form>
 

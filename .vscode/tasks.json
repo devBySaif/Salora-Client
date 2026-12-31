@@ -274,6 +274,76 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "List environment variable names",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"-e",
+				"const fs=require('fs'); const p='.env'; if(!fs.existsSync(p)){console.log('NO_ENV');process.exit()} const names=fs.readFileSync(p,'utf8').split(/\\r?\\n/).map(x=>x.trim()).filter(x=>x&&!x.startsWith('#')).map(x=>x.split('=',1)[0].trim()); console.log(names.join('\\n'))"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "List environment names",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\list-env-names.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Add mongodb dependency",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"mongodb",
+				"--save"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test customer registration",
+			"type": "shell",
+			"command": "curl.exe",
+			"args": [
+				"-sS",
+				"-X",
+				"POST",
+				"-H",
+				"Content-Type: application/json",
+				"--data",
+				"{\"name\":\"Role Test\",\"email\":\"role-test-20261231@example.com\",\"password\":\"TestPass1\"}",
+				"http://localhost:3000/api/auth/sign-up/email"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Test role auth API",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\test-role-auth.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Retest role auth API",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\test-role-auth.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
