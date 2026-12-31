@@ -37,8 +37,8 @@ const EMPTY_FORM: FormState = {
   id: null,
   name: "",
   category: "Haircut",
-  price: "15",
-  duration: "45",
+  price: "",
+  duration: "",
   description: "",
   status: "Active",
   fileName: "No file chosen",
@@ -262,7 +262,7 @@ export function ServicesManager() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, name: e.target.value }))
                   }
-                  placeholder="e.g. Executive Skin Fade"
+                  placeholder="Service name"
                   className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] placeholder:text-[#98A2B3] focus:border-[#0F6258] focus:bg-white focus:outline-none"
                 />
               </label>
@@ -298,7 +298,7 @@ export function ServicesManager() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, price: e.target.value }))
                   }
-                  placeholder="15"
+                  placeholder="Price"
                   className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] placeholder:text-[#98A2B3] focus:border-[#0F6258] focus:bg-white focus:outline-none"
                 />
               </label>
@@ -315,7 +315,7 @@ export function ServicesManager() {
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, duration: e.target.value }))
                   }
-                  placeholder="45"
+                  placeholder="Duration"
                   className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] placeholder:text-[#98A2B3] focus:border-[#0F6258] focus:bg-white focus:outline-none"
                 />
               </label>
@@ -331,7 +331,7 @@ export function ServicesManager() {
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, description: e.target.value }))
                 }
-                placeholder="Describe what is included in this grooming service..."
+                placeholder="Service description"
                 className="w-full resize-y rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] placeholder:text-[#98A2B3] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
             </label>

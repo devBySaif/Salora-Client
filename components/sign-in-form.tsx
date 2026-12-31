@@ -116,7 +116,7 @@ export function SignInForm() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="rahim@salora.example"
+                  placeholder="you@example.com"
                   required
                   className="h-full min-w-0 flex-1 bg-transparent text-[11px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />

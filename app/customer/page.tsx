@@ -19,35 +19,19 @@ import {
 import { StatusBadge } from "@/components/admin/status-badge"
 
 const stats = [
-  { label: "Total Requests", value: 6, icon: ListChecks },
-  { label: "Pending", value: 2, icon: Clock3 },
-  { label: "Confirmed", value: 3, icon: CheckCircle2 },
-  { label: "Cancelled", value: 1, icon: Calendar },
+  { label: "Total Requests", value: 0, icon: ListChecks },
+  { label: "Pending", value: 0, icon: Clock3 },
+  { label: "Confirmed", value: 0, icon: CheckCircle2 },
+  { label: "Cancelled", value: 0, icon: Calendar },
 ]
 
-const appointments = [
-  {
-    service: "Haircut & Beard Combo",
-    date: "Jan 06, 2027 · 02:00 PM",
-    status: "Confirmed",
-    payment: "Unpaid",
-    price: "$18.00",
-  },
-  {
-    service: "Classic Haircut",
-    date: "Jan 08, 2027 · 11:30 AM",
-    status: "Pending",
-    payment: "Unpaid",
-    price: "$12.00",
-  },
-  {
-    service: "Hot Towel Shave",
-    date: "Dec 28, 2026 · 04:00 PM",
-    status: "Confirmed",
-    payment: "Paid",
-    price: "$10.00",
-  },
-]
+const appointments: Array<{
+  service: string
+  date: string
+  status: string
+  payment: string
+  price: string
+}> = []
 
 export default function CustomerOverviewPage() {
   return (
@@ -88,14 +72,9 @@ export default function CustomerOverviewPage() {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0F6258] text-white">
               <Banknote className="h-3.5 w-3.5" />
             </span>
-            <div>
-              <p className="text-xs font-semibold text-[#101828]">
-                1 confirmed appointment awaits payment
-              </p>
-              <p className="mt-0.5 text-[10px] text-[#667085]">
-                Haircut &amp; Beard Combo · Jan 06, 2027 · 02:00 PM
-              </p>
-            </div>
+            <p className="text-xs font-semibold text-[#101828]">
+              Confirmed appointments awaiting payment will appear here.
+            </p>
           </div>
           <button
             type="button"
@@ -118,6 +97,11 @@ export default function CustomerOverviewPage() {
             </Link>
           </div>
 
+          {appointments.length === 0 && (
+            <p className="mb-3 text-[11px] text-[#667085]">
+              No recent appointments.
+            </p>
+          )}
           <AdminTable>
             <AdminTableHeader>
               <AdminTableHead>Service</AdminTableHead>

@@ -13,25 +13,25 @@ import { StatCard } from "@/components/admin/stat-card"
 const OVERVIEW_STATS = [
   {
     label: "Pending requests",
-    value: 142,
+    value: 0,
     icon: ListChecks,
     iconClassName: "text-[#0F6258]",
   },
   {
     label: "Today’s bookings",
-    value: 9,
+    value: 0,
     icon: Clock3,
     iconClassName: "text-[#D97706]",
   },
   {
     label: "Total bookings",
-    value: 64,
+    value: 0,
     icon: Calendar,
     iconClassName: "text-[#344054]",
   },
   {
     label: "Revenue",
-    value: "$1,180",
+    value: "$0",
     icon: Banknote,
     iconClassName: "text-[#15803D]",
   },

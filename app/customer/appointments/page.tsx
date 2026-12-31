@@ -11,44 +11,15 @@ import {
 } from "@/components/admin/data-table"
 import { StatusBadge } from "@/components/admin/status-badge"
 
-const appointments = [
-  {
-    service: "Haircut & Beard Combo",
-    date: "Jan 06, 2027 · 02:00 PM",
-    price: "$18.00",
-    status: "Confirmed",
-    payment: "Unpaid",
-    requested: "Jan 02, 2027",
-    action: "Pay",
-  },
-  {
-    service: "Classic Haircut",
-    date: "Jan 08, 2027 · 11:30 AM",
-    price: "$12.00",
-    status: "Pending",
-    payment: "Unpaid",
-    requested: "Jan 02, 2027",
-    action: "Cancel",
-  },
-  {
-    service: "Hot Towel Shave",
-    date: "Dec 28, 2026 · 04:00 PM",
-    price: "$10.00",
-    status: "Confirmed",
-    payment: "Paid",
-    requested: "Dec 25, 2026",
-    action: "View",
-  },
-  {
-    service: "Groom Package",
-    date: "Dec 20, 2026 · 12:30 PM",
-    price: "$45.00",
-    status: "Cancelled",
-    payment: "Unpaid",
-    requested: "Dec 15, 2026",
-    action: "Rebook",
-  },
-]
+const appointments: Array<{
+  service: string
+  date: string
+  price: string
+  status: string
+  payment: string
+  requested: string
+  action: string
+}> = []
 
 export default function CustomerAppointmentsPage() {
   return (
@@ -67,6 +38,9 @@ export default function CustomerAppointmentsPage() {
       </header>
 
       <div className="p-6 sm:p-8">
+        {appointments.length === 0 && (
+          <p className="mb-3 text-[11px] text-[#667085]">No appointments.</p>
+        )}
         <AdminTable>
           <AdminTableHeader>
             <AdminTableHead>Service</AdminTableHead>

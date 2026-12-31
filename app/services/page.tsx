@@ -15,72 +15,14 @@ const categoryNames = [
   "Spa & Massage",
 ]
 
-const services = [
-  {
-    name: "Classic Haircut",
-    category: "Haircut & Styling",
-    description: "A consultation, clean scissor or clipper cut and style.",
-    price: 12,
-    duration: "40 min",
-    image: "/categories/kids.jpg",
-  },
-  {
-    name: "Haircut & Beard Combo",
-    category: "Haircut & Styling",
-    description: "A fresh cut with beard shaping in one visit.",
-    price: 18,
-    duration: "60 min",
-    image: "/banner.png",
-  },
-  {
-    name: "Beard Trim & Shape",
-    category: "Haircut & Styling",
-    description: "Sharp lines and an even length to suit your face.",
-    price: 8,
-    duration: "25 min",
-    image: "/categories/beard.jpg",
-  },
-  {
-    name: "Hot Towel Shave",
-    category: "Hair Treatment",
-    description: "Warm towels, rich lather and a close razor shave.",
-    price: 10,
-    duration: "30 min",
-    image: "/categories/shave.jpg",
-  },
-  {
-    name: "Wash & Style",
-    category: "Haircut & Styling",
-    description: "Hair wash, blow-dry and styling for any occasion.",
-    price: 9,
-    duration: "30 min",
-    image: "/categories/hair-styling.jpg",
-  },
-  {
-    name: "Groom Package",
-    category: "Spa & Massage",
-    description: "Haircut, shave, face care and styling for your big day.",
-    price: 45,
-    duration: "120 min",
-    image: "/categories/packages.jpg",
-  },
-  {
-    name: "Skin Care & Massage",
-    category: "Facial & Skincare",
-    description: "A calming facial cleanse and relaxing massage.",
-    price: 22,
-    duration: "50 min",
-    image: "/categories/skincare.jpg",
-  },
-  {
-    name: "Kids Haircut",
-    category: "Haircut & Styling",
-    description: "A gentle, comfortable haircut for younger guests.",
-    price: 7,
-    duration: "25 min",
-    image: "/categories/haircut.jpg",
-  },
-]
+const services: Array<{
+  name: string
+  category: string
+  description: string
+  price: number
+  duration: string
+  image: string
+}> = []
 
 export default function ServicesPage() {
   const [searchTerm, setSearchTerm] = useState("")
@@ -186,6 +128,11 @@ export default function ServicesPage() {
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleServices.length === 0 && (
+              <p className="col-span-full rounded-xl border border-[#e1e8e5] bg-white px-5 py-10 text-center text-[11px] text-[#667085]">
+                No services available.
+              </p>
+            )}
             {visibleServices.map((service) => (
               <article
                 key={service.name}

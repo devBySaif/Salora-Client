@@ -84,11 +84,11 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       <div className="border-t border-[#EAECF0] p-4">
         <div className="flex items-center gap-3 px-1">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F6258] text-xs font-semibold text-white">
-            R
+            C
           </div>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-[#101828]">
-              Rahim Uddin
+              Customer
             </p>
             <p className="truncate text-xs text-[#667085]">Customer</p>
           </div>

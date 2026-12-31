@@ -2,26 +2,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { Star } from "lucide-react"
 
-const reviews = [
-  {
-    name: "Rahim",
-    service: "Classic Haircut",
-    quote: "Booking was easy and my cut started right on time. Clean fade, exactly what I asked for.",
-    initial: "R",
-  },
-  {
-    name: "Tanvir",
-    service: "Hot Towel Shave",
-    quote: "The hot towel shave was relaxing and very neat. I will book this again.",
-    initial: "T",
-  },
-  {
-    name: "Arif",
-    service: "Groom Package",
-    quote: "I booked before my wedding. The team was patient and the styling lasted all day.",
-    initial: "A",
-  },
-]
+const reviews: Array<{
+  name: string
+  service: string
+  quote: string
+  initial: string
+}> = []
 
 function ReviewCards({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -96,6 +82,11 @@ export function Reviews() {
           className="review-marquee overflow-hidden"
         >
           <div className="review-marquee-track flex w-max">
+            {reviews.length === 0 && (
+              <p className="w-[calc(100vw-40px)] text-center text-[11px] text-[#667085]">
+                Reviews will appear here.
+              </p>
+            )}
             <ReviewCards />
             <ReviewCards hidden />
           </div>
@@ -153,20 +144,16 @@ export function Footer() {
 
         <div className="text-[9px] leading-relaxed text-white/70">
           <h2 className="mb-2 text-[10px] font-semibold text-white">Contact</h2>
-          <p>+880 1700 000000</p>
-          <a className="transition-colors hover:text-white" href="mailto:hello@salora.example">
-            hello@salora.example
-          </a>
+          <p>Contact information will appear here.</p>
           <h3 className="mt-3 mb-1 text-[10px] font-semibold text-white">Follow us</h3>
-          <p>Facebook, Instagram, YouTube</p>
+          <p>Social links will appear here.</p>
         </div>
 
         <div className="text-[9px] leading-relaxed text-white/70">
           <h2 className="mb-2 text-[10px] font-semibold text-white">Visit us</h2>
-          <p>123 Salon Street, Your City</p>
+          <p>Address will appear here.</p>
           <h3 className="mt-3 mb-1 text-[10px] font-semibold text-white">Opening hours</h3>
-          <p>Saturday to Thursday: 10 am to 8 pm</p>
-          <p>Friday: 2 pm to 8 pm</p>
+          <p>Opening hours will appear here.</p>
         </div>
       </div>
 

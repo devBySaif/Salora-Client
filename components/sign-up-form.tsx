@@ -112,7 +112,7 @@ export function SignUpForm() {
                   name="fullName"
                   type="text"
                   autoComplete="name"
-                  placeholder="Rahim Uddin"
+                  placeholder="Full name"
                   required
                   className="h-full min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />
@@ -133,7 +133,7 @@ export function SignUpForm() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="rahim@salora.example"
+                  placeholder="you@example.com"
                   required
                   className="h-full min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />

@@ -17,14 +17,14 @@ export default function CustomerProfilePage() {
         <section className="mx-auto max-w-[740px] rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7">
           <div className="flex items-center gap-4">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F4F1] text-lg font-semibold text-[#0F6258]">
-              R
+              C
             </div>
             <div>
               <h2 className="font-playfair text-xl font-bold text-[#101828]">
-                Rahim Uddin
+                Customer
               </h2>
               <p className="mt-1 text-xs text-[#667085]">
-                Customer · rahim@salora.example
+                Customer
               </p>
             </div>
           </div>
@@ -42,7 +42,8 @@ export default function CustomerProfilePage() {
               </span>
               <input
                 type="text"
-                defaultValue="Rahim Uddin"
+                defaultValue=""
+                placeholder="Full name"
                 className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
             </label>
@@ -53,7 +54,8 @@ export default function CustomerProfilePage() {
               </span>
               <input
                 type="email"
-                defaultValue="rahim@salora.example"
+                defaultValue=""
+                placeholder="you@example.com"
                 className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
             </label>
@@ -64,7 +66,8 @@ export default function CustomerProfilePage() {
               </span>
               <input
                 type="tel"
-                defaultValue="+880 1700 000000"
+                defaultValue=""
+                placeholder="Phone number"
                 className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
             </label>

@@ -13,58 +13,22 @@ const categories = [
   { name: "Spa & Massage", image: "/categories/packages.jpg" },
 ]
 
-const quickSearches = ["Haircut", "Beard Trim", "Shave", "Hair Styling", "Groom Packages"]
-
-const featuredServices = [
-  {
-    category: "Haircut",
-    name: "Classic Haircut",
-    description: "A consultation, clean scissor or clipper cut and style.",
-    price: "$12",
-    duration: "40 min",
-    image: "/categories/kids.jpg",
-  },
-  {
-    category: "Haircut",
-    name: "Haircut & Beard Combo",
-    description: "A fresh cut with beard shaping in one visit.",
-    price: "$18",
-    duration: "60 min",
-    image: "/banner.png",
-  },
-  {
-    category: "Beard Trim",
-    name: "Beard Trim & Shape",
-    description: "Sharp lines and an even length to suit your face.",
-    price: "$8",
-    duration: "25 min",
-    image: "/categories/beard.jpg",
-  },
-  {
-    category: "Shave",
-    name: "Hot Towel Shave",
-    description: "Warm towels, rich lather and a close razor shave.",
-    price: "$10",
-    duration: "30 min",
-    image: "/categories/shave.jpg",
-  },
-  {
-    category: "Hair Styling",
-    name: "Wash & Style",
-    description: "Hair wash, blow-dry and styling for any occasion.",
-    price: "$9",
-    duration: "30 min",
-    image: "/categories/hair-styling.jpg",
-  },
-  {
-    category: "Groom Packages",
-    name: "Groom Package",
-    description: "Haircut, shave, face care and styling for your big day.",
-    price: "$45",
-    duration: "120 min",
-    image: "/categories/packages.jpg",
-  },
+const quickSearches = [
+  "Haircut & Styling",
+  "Hair Coloring",
+  "Hair Treatment",
+  "Facial & Skincare",
+  "Spa & Massage",
 ]
+
+const featuredServices: Array<{
+  category: string
+  name: string
+  description: string
+  price: string
+  duration: string
+  image: string
+}> = []
 
 export default function Page() {
   return (
@@ -184,6 +148,11 @@ export default function Page() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.length === 0 && (
+              <p className="col-span-full rounded-xl border border-[#e1e8e5] bg-white px-5 py-8 text-center text-[11px] text-[#667085]">
+                Featured services will appear here.
+              </p>
+            )}
             {featuredServices.map((service) => (
               <article
                 key={service.name}
