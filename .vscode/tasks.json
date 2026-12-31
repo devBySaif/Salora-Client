@@ -246,6 +246,34 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "Install mongodb for build validation",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"install",
+				"mongodb",
+				"--no-save",
+				"--package-lock=false"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Lint customer dashboard UI",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"exec",
+				"eslint",
+				"--",
+				"app/customer",
+				"components/customer",
+				"components/site-shell.tsx"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

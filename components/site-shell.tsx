@@ -9,7 +9,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up"
   const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/")
-  const hideChrome = isAuthPage || isAdminPage
+  const isCustomerPage =
+    pathname === "/customer" || pathname.startsWith("/customer/")
+  const hideChrome = isAuthPage || isAdminPage || isCustomerPage
 
   return (
     <>
