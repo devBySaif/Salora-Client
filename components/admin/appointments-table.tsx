@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import { ActionPill } from "@/components/admin/action-pill"
 import {
@@ -16,11 +16,10 @@ import {
   type StatusBadgeVariant,
 } from "@/components/admin/status-badge"
 import {
-  INITIAL_APPOINTMENTS,
-  type AdminAppointment,
   type AppointmentStatus,
   type PaymentStatus,
 } from "@/lib/admin-data"
+import { useToast } from "@/components/toast-provider"
 
 const appointmentVariant: Record<AppointmentStatus, StatusBadgeVariant> = {
   Pending: "warning",
@@ -35,13 +34,92 @@ const paymentVariant: Record<PaymentStatus, StatusBadgeVariant> = {
 }
 
 export function AppointmentsTable() {
-  const [appointments, setAppointments] =
-    useState<AdminAppointment[]>(INITIAL_APPOINTMENTS)
+  const toast = useToast()
+  const [appointments, setAppointments] = useState<Array<{
+    id: string
+    customer: string
+    email: string
+    service: string
+    price: number
+    dateTime: string
+    note: string
+    status: AppointmentStatus
+    payment: PaymentStatus
+  }>>([])
+  const [loading, setLoading] = useState(true)
 
-  const updateStatus = (id: string, status: AppointmentStatus) => {
-    setAppointments((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, status } : item))
-    )
+  const fetchAppointments = useCallback(async () => {
+    setLoading(true)
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/appointments/admin/all`,
+        { credentials: "include" },
+      )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Failed to load")
+      setAppointments(
+        result.map((item: {
+          _id: string
+          customer?: { name?: string; email?: string }
+          service?: { serviceName?: string; price?: number }
+          appointmentDate?: string
+          timeSlot?: string
+          message?: string
+          status?: string
+          paymentStatus?: string
+        }) => ({
+          id: String(item._id),
+          customer: item.customer?.name || "Customer",
+          email: item.customer?.email || "",
+          service: item.service?.serviceName || "Service unavailable",
+          price: Number(item.service?.price ?? 0),
+          dateTime: `${item.appointmentDate || ""} · ${item.timeSlot || ""}`,
+          note: item.message || "",
+          status:
+            item.status === "confirmed"
+              ? "Confirmed"
+              : item.status === "cancelled"
+                ? "Cancelled"
+                : "Pending",
+          payment:
+            item.paymentStatus === "paid"
+              ? "Paid"
+              : item.paymentStatus === "failed"
+                ? "Failed"
+                : "Unpaid",
+        })),
+      )
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to load")
+    } finally {
+      setLoading(false)
+    }
+  }, [toast])
+
+  useEffect(() => {
+    fetchAppointments()
+  }, [fetchAppointments])
+
+  const updateStatus = async (id: string, status: AppointmentStatus) => {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/appointments/${id}/admin-status`,
+        {
+          method: "PATCH",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: status.toLowerCase(),
+          }),
+        },
+      )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Update failed")
+      toast.success(`Appointment ${status.toLowerCase()}.`)
+      await fetchAppointments()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Update failed")
+    }
   }
 
   return (
@@ -56,6 +134,16 @@ export function AppointmentsTable() {
         <AdminTableHead className="text-right">Actions</AdminTableHead>
       </AdminTableHeader>
       <AdminTableBody>
+        {loading && (
+          <AdminTableRow>
+            <AdminTableCell>Loading appointments...</AdminTableCell>
+          </AdminTableRow>
+        )}
+        {!loading && appointments.length === 0 && (
+          <AdminTableRow>
+            <AdminTableCell>No appointments.</AdminTableCell>
+          </AdminTableRow>
+        )}
         {appointments.map((item) => (
           <AdminTableRow key={item.id}>
             <AdminTableCell>

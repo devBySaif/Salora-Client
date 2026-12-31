@@ -1,11 +1,37 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useToast } from "@/components/toast-provider"
 
 export default function CustomerProfilePage() {
   const toast = useToast()
   const [saved, setSaved] = useState(false)
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [phone, setPhone] = useState("")
+  const [image, setImage] = useState("")
+  const [saving, setSaving] = useState(false)
+  const serverUrl =
+    process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"
+
+  useEffect(() => {
+    const loadProfile = async () => {
+      try {
+        const response = await fetch(`${serverUrl}/api/profile`, {
+          credentials: "include",
+        })
+        const result = await response.json()
+        if (!response.ok) throw new Error(result.message || "Failed to load")
+        setName(result.name || "")
+        setEmail(result.email || "")
+        setPhone(result.phone || "")
+        setImage(result.image || "")
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : "Failed to load")
+      }
+    }
+    loadProfile()
+  }, [serverUrl, toast])
 
   return (
     <>
@@ -33,10 +59,46 @@ export default function CustomerProfilePage() {
 
           <form
             className="mt-7 space-y-5"
-            onSubmit={(event) => {
+            onSubmit={async (event) => {
               event.preventDefault()
-              setSaved(true)
-              toast.success("Profile saved.")
+              setSaving(true)
+              try {
+                const file = (event.currentTarget.elements.namedItem(
+                  "profile-image",
+                ) as HTMLInputElement)?.files?.[0]
+                let imageUrl = image
+                if (file) {
+                  const data = new FormData()
+                  data.append("file", file)
+                  const upload = await fetch(`${serverUrl}/api/upload/image`, {
+                    method: "POST",
+                    body: data,
+                  })
+                  const uploadResult = await upload.json()
+                  if (!upload.ok) {
+                    throw new Error(uploadResult.message || "Image upload failed")
+                  }
+                  imageUrl = uploadResult.url
+                }
+                const response = await fetch(`${serverUrl}/api/profile`, {
+                  method: "PATCH",
+                  credentials: "include",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ name, phone, image: imageUrl }),
+                })
+                const result = await response.json()
+                if (!response.ok) {
+                  throw new Error(result.message || "Profile update failed")
+                }
+                setSaved(true)
+                toast.success("Profile saved.")
+              } catch (error) {
+                toast.error(
+                  error instanceof Error ? error.message : "Profile update failed",
+                )
+              } finally {
+                setSaving(false)
+              }
             }}
           >
             <label className="block space-y-1.5">
@@ -45,7 +107,8 @@ export default function CustomerProfilePage() {
               </span>
               <input
                 type="text"
-                defaultValue=""
+                value={name}
+                onChange={(event) => setName(event.target.value)}
                 placeholder="Full name"
                 className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
@@ -57,7 +120,8 @@ export default function CustomerProfilePage() {
               </span>
               <input
                 type="email"
-                defaultValue=""
+                value={email}
+                disabled
                 placeholder="you@example.com"
                 className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
@@ -69,7 +133,8 @@ export default function CustomerProfilePage() {
               </span>
               <input
                 type="tel"
-                defaultValue=""
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
                 placeholder="Phone number"
                 className="w-full rounded-xl border border-[#EAECF0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#101828] focus:border-[#0F6258] focus:bg-white focus:outline-none"
               />
@@ -84,12 +149,22 @@ export default function CustomerProfilePage() {
               </p>
               <button
                 type="submit"
-                className="rounded-full bg-[#0F6258] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B4D45]"
+                disabled={saving}
+                className="rounded-full bg-[#0F6258] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B4D45] disabled:opacity-50"
               >
-                Save Changes
+                {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>
           </form>
+          <label className="mt-5 block text-xs font-semibold text-[#344054]">
+            Profile image (optional)
+            <input
+              name="profile-image"
+              type="file"
+              accept="image/*"
+              className="mt-2 block text-xs"
+            />
+          </label>
         </section>
       </div>
     </>

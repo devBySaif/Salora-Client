@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import {
   Banknote,
@@ -7,6 +9,7 @@ import {
   ListChecks,
   Plus,
 } from "lucide-react"
+import { useCallback, useEffect, useState } from "react"
 
 import {
   AdminTable,
@@ -17,23 +20,86 @@ import {
   AdminTableRow,
 } from "@/components/admin/data-table"
 import { StatusBadge } from "@/components/admin/status-badge"
+import { useToast } from "@/components/toast-provider"
 
-const stats = [
-  { label: "Total Requests", value: 0, icon: ListChecks },
-  { label: "Pending", value: 0, icon: Clock3 },
-  { label: "Confirmed", value: 0, icon: CheckCircle2 },
-  { label: "Cancelled", value: 0, icon: Calendar },
-]
-
-const appointments: Array<{
+type Appointment = {
   service: string
   date: string
   status: string
   payment: string
   price: string
-}> = []
+}
 
 export default function CustomerOverviewPage() {
+  const toast = useToast()
+  const [appointments, setAppointments] = useState<Appointment[]>([])
+  const [loading, setLoading] = useState(true)
+  const serverUrl =
+    process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"
+
+  const fetchAppointments = useCallback(async () => {
+    try {
+      const response = await fetch(`${serverUrl}/api/appointments/customer`, {
+        credentials: "include",
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Failed to load")
+      setAppointments(
+        result.map((item: {
+          _id: string
+          appointmentDate: string
+          timeSlot: string
+          status: string
+          paymentStatus: string
+          servicePrice: number
+          service?: { serviceName?: string }
+        }) => ({
+          service: item.service?.serviceName || "Service unavailable",
+          date: `${item.appointmentDate} · ${item.timeSlot}`,
+          status:
+            item.status === "confirmed"
+              ? "Confirmed"
+              : item.status === "cancelled"
+                ? "Cancelled"
+                : "Pending",
+          payment:
+            item.paymentStatus === "paid"
+              ? "Paid"
+              : item.paymentStatus === "failed"
+                ? "Failed"
+                : "Unpaid",
+          price: `$${Number(item.servicePrice).toFixed(2)}`,
+        })),
+      )
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to load")
+    } finally {
+      setLoading(false)
+    }
+  }, [serverUrl, toast])
+
+  useEffect(() => {
+    fetchAppointments()
+  }, [fetchAppointments])
+
+  const stats = [
+    { label: "Total Requests", value: appointments.length, icon: ListChecks },
+    {
+      label: "Pending",
+      value: appointments.filter((item) => item.status === "Pending").length,
+      icon: Clock3,
+    },
+    {
+      label: "Confirmed",
+      value: appointments.filter((item) => item.status === "Confirmed").length,
+      icon: CheckCircle2,
+    },
+    {
+      label: "Cancelled",
+      value: appointments.filter((item) => item.status === "Cancelled").length,
+      icon: Calendar,
+    },
+  ]
   return (
     <>
       <header className="flex min-h-[56px] items-center justify-between border-b border-[#EAECF0] bg-white px-6 py-3 sm:px-8">
@@ -97,7 +163,12 @@ export default function CustomerOverviewPage() {
             </Link>
           </div>
 
-          {appointments.length === 0 && (
+          {loading && (
+            <p className="mb-3 text-[11px] text-[#667085]">
+              Loading appointments...
+            </p>
+          )}
+          {!loading && appointments.length === 0 && (
             <p className="mb-3 text-[11px] text-[#667085]">
               No recent appointments.
             </p>

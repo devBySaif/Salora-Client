@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import { ActionPill } from "@/components/admin/action-pill"
 import {
@@ -12,23 +12,69 @@ import {
   AdminTableRow,
 } from "@/components/admin/data-table"
 import { StatusBadge } from "@/components/admin/status-badge"
-import { INITIAL_USERS, type AdminUser } from "@/lib/admin-data"
+import { type AdminUser } from "@/lib/admin-data"
+import { useToast } from "@/components/toast-provider"
 import { cn } from "@/lib/utils"
 
 export function UsersTable() {
-  const [users, setUsers] = useState<AdminUser[]>(INITIAL_USERS)
+  const toast = useToast()
+  const [users, setUsers] = useState<AdminUser[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const toggleStatus = (id: string) => {
-    setUsers((prev) =>
-      prev.map((user) =>
-        user.id === id
-          ? {
-              ...user,
-              status: user.status === "Active" ? "Blocked" : "Active",
-            }
-          : user
+  const fetchUsers = useCallback(async () => {
+    setLoading(true)
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/users/admin/all`,
+        { credentials: "include" },
       )
-    )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Failed to load")
+      setUsers(
+        result.map((user: {
+          _id: string
+          name?: string
+          email?: string
+          role?: string
+          isBlocked?: boolean
+        }) => ({
+          id: String(user._id),
+          initial: (user.name || "C").charAt(0).toUpperCase(),
+          name: user.name || "Customer",
+          email: user.email || "",
+          role: user.role || "customer",
+          status: user.isBlocked ? "Blocked" : "Active",
+        })),
+      )
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to load")
+    } finally {
+      setLoading(false)
+    }
+  }, [toast])
+
+  useEffect(() => {
+    fetchUsers()
+  }, [fetchUsers])
+
+  const toggleStatus = async (id: string, blocked: boolean) => {
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/users/${id}/block`,
+        {
+          method: "PATCH",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isBlocked: blocked }),
+        },
+      )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Update failed")
+      toast.success(blocked ? "User blocked." : "User unblocked.")
+      await fetchUsers()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Update failed")
+    }
   }
 
   return (
@@ -41,6 +87,16 @@ export function UsersTable() {
         <AdminTableHead className="text-right">Action</AdminTableHead>
       </AdminTableHeader>
       <AdminTableBody>
+        {loading && (
+          <AdminTableRow>
+            <AdminTableCell>Loading users...</AdminTableCell>
+          </AdminTableRow>
+        )}
+        {!loading && users.length === 0 && (
+          <AdminTableRow>
+            <AdminTableCell>No users.</AdminTableCell>
+          </AdminTableRow>
+        )}
         {users.map((user) => {
           const isActive = user.status === "Active"
 
@@ -78,14 +134,14 @@ export function UsersTable() {
                 {isActive ? (
                   <ActionPill
                     variant="danger"
-                    onClick={() => toggleStatus(user.id)}
+                    onClick={() => toggleStatus(user.id, true)}
                   >
                     Block User
                   </ActionPill>
                 ) : (
                   <ActionPill
                     variant="outline-teal"
-                    onClick={() => toggleStatus(user.id)}
+                    onClick={() => toggleStatus(user.id, false)}
                   >
                     Unblock
                   </ActionPill>

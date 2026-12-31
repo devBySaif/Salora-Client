@@ -1,5 +1,8 @@
+"use client"
+
 import Link from "next/link"
 import { Plus } from "lucide-react"
+import { useCallback, useEffect, useState } from "react"
 
 import {
   AdminTable,
@@ -10,18 +13,62 @@ import {
   AdminTableRow,
 } from "@/components/admin/data-table"
 import { StatusBadge } from "@/components/admin/status-badge"
+import { useToast } from "@/components/toast-provider"
 
-const appointments: Array<{
-  service: string
-  date: string
-  price: string
+type Appointment = {
+  _id: string
+  appointmentDate: string
+  timeSlot: string
   status: string
-  payment: string
-  requested: string
-  action: string
-}> = []
+  paymentStatus: string
+  servicePrice: number
+  createdAt: string
+  service?: { serviceName?: string; category?: string }
+}
+
+const serverUrl =
+  process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"
 
 export default function CustomerAppointmentsPage() {
+  const toast = useToast()
+  const [appointments, setAppointments] = useState<Appointment[]>([])
+  const [loading, setLoading] = useState(true)
+
+  const fetchAppointments = useCallback(async () => {
+    setLoading(true)
+    try {
+      const response = await fetch(`${serverUrl}/api/appointments/customer`, {
+        credentials: "include",
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Failed to load")
+      setAppointments(result)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to load")
+    } finally {
+      setLoading(false)
+    }
+  }, [toast])
+
+  useEffect(() => {
+    fetchAppointments()
+  }, [fetchAppointments])
+
+  const cancelAppointment = async (id: string) => {
+    try {
+      const response = await fetch(
+        `${serverUrl}/api/appointments/${id}/customer-cancel`,
+        { method: "PATCH", credentials: "include" },
+      )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Cancel failed")
+      toast.success("Appointment cancelled.")
+      await fetchAppointments()
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Cancel failed")
+    }
+  }
+
   return (
     <>
       <header className="flex min-h-[56px] items-center justify-between border-b border-[#EAECF0] bg-white px-6 py-3 sm:px-8">
@@ -29,8 +76,8 @@ export default function CustomerAppointmentsPage() {
           My Appointments
         </h1>
         <Link
-          href="/#categories"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#0F6258] px-4 py-2 text-xs font-medium text-white hover:bg-[#0B4D45]"
+          href="/services"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#0F6258] px-4 py-2 text-xs font-medium text-white"
         >
           <Plus className="h-3.5 w-3.5" />
           New Request
@@ -38,68 +85,76 @@ export default function CustomerAppointmentsPage() {
       </header>
 
       <div className="p-6 sm:p-8">
-        {appointments.length === 0 && (
-          <p className="mb-3 text-[11px] text-[#667085]">No appointments.</p>
+        {loading && <p className="text-sm text-[#667085]">Loading appointments...</p>}
+        {!loading && appointments.length === 0 && (
+          <p className="text-sm text-[#667085]">No appointments.</p>
         )}
-        <AdminTable>
-          <AdminTableHeader>
-            <AdminTableHead>Service</AdminTableHead>
-            <AdminTableHead>Date &amp; Time</AdminTableHead>
-            <AdminTableHead>Price</AdminTableHead>
-            <AdminTableHead>Appointment</AdminTableHead>
-            <AdminTableHead>Payment</AdminTableHead>
-            <AdminTableHead>Requested</AdminTableHead>
-            <AdminTableHead className="text-right">Action</AdminTableHead>
-          </AdminTableHeader>
-          <AdminTableBody>
-            {appointments.map((appointment) => (
-              <AdminTableRow key={appointment.service}>
-                <AdminTableCell className="font-medium text-[#101828]">
-                  {appointment.service}
-                </AdminTableCell>
-                <AdminTableCell className="text-xs text-[#667085]">
-                  {appointment.date}
-                </AdminTableCell>
-                <AdminTableCell className="font-medium text-[#101828]">
-                  {appointment.price}
-                </AdminTableCell>
-                <AdminTableCell>
-                  <StatusBadge
-                    variant={
-                      appointment.status === "Confirmed"
-                        ? "success"
-                        : appointment.status === "Pending"
-                          ? "warning"
-                          : "danger"
-                    }
-                  >
-                    {appointment.status}
-                  </StatusBadge>
-                </AdminTableCell>
-                <AdminTableCell>
-                  <StatusBadge
-                    variant={
-                      appointment.payment === "Paid" ? "success" : "warning"
-                    }
-                  >
-                    {appointment.payment}
-                  </StatusBadge>
-                </AdminTableCell>
-                <AdminTableCell className="text-xs text-[#667085]">
-                  {appointment.requested}
-                </AdminTableCell>
-                <AdminTableCell className="text-right">
-                  <button
-                    type="button"
-                    className="rounded-full bg-[#E6F4F1] px-3 py-1.5 text-[10px] font-medium text-[#0F6258]"
-                  >
-                    {appointment.action}
-                  </button>
-                </AdminTableCell>
-              </AdminTableRow>
-            ))}
-          </AdminTableBody>
-        </AdminTable>
+        {!loading && appointments.length > 0 && (
+          <AdminTable>
+            <AdminTableHeader>
+              <AdminTableHead>Service</AdminTableHead>
+              <AdminTableHead>Date &amp; Time</AdminTableHead>
+              <AdminTableHead>Price</AdminTableHead>
+              <AdminTableHead>Appointment</AdminTableHead>
+              <AdminTableHead>Payment</AdminTableHead>
+              <AdminTableHead>Requested</AdminTableHead>
+              <AdminTableHead className="text-right">Action</AdminTableHead>
+            </AdminTableHeader>
+            <AdminTableBody>
+              {appointments.map((appointment) => (
+                <AdminTableRow key={appointment._id}>
+                  <AdminTableCell className="font-medium text-[#101828]">
+                    {appointment.service?.serviceName || "Service unavailable"}
+                  </AdminTableCell>
+                  <AdminTableCell className="text-xs text-[#667085]">
+                    {appointment.appointmentDate} · {appointment.timeSlot}
+                  </AdminTableCell>
+                  <AdminTableCell className="font-medium">
+                    ${Number(appointment.servicePrice).toFixed(2)}
+                  </AdminTableCell>
+                  <AdminTableCell>
+                    <StatusBadge
+                      variant={
+                        appointment.status === "confirmed"
+                          ? "success"
+                          : appointment.status === "pending"
+                            ? "warning"
+                            : "danger"
+                      }
+                    >
+                      {appointment.status}
+                    </StatusBadge>
+                  </AdminTableCell>
+                  <AdminTableCell>
+                    <StatusBadge
+                      variant={
+                        appointment.paymentStatus === "paid"
+                          ? "success"
+                          : "warning"
+                      }
+                    >
+                      {appointment.paymentStatus}
+                    </StatusBadge>
+                  </AdminTableCell>
+                  <AdminTableCell className="text-xs text-[#667085]">
+                    {new Date(appointment.createdAt).toLocaleDateString()}
+                  </AdminTableCell>
+                  <AdminTableCell className="text-right">
+                    {appointment.status === "pending" && (
+                      <button
+                        type="button"
+                        onClick={() => cancelAppointment(appointment._id)}
+                        className="rounded-full bg-[#FEE4E2] px-3 py-1.5 text-[10px] font-medium text-[#B42318]"
+                      >
+                        Cancel
+                      </button>
+                    )}
+                  </AdminTableCell>
+                </AdminTableRow>
+              ))}
+            </AdminTableBody>
+          </AdminTable>
+        )}
       </div>
     </>
   )
