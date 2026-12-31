@@ -1,0 +1,93 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Replace Salora logo asset",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"Copy-Item -LiteralPath 'C:\\Users\\Gadget 360\\AppData\\Roaming\\Code\\agentSessionData\\b39292ca-7335-45d1-86c6-0f6938604267\\attachments\\80336e42-8d02-4d0f-9b16-f5f373d3ba20\\Salora-logo_1.png' -Destination 'D:\\PH-Assignment-09\\Salora-Client\\salora-client\\public\\logo.png' -Force"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Copy uploaded Salora logo",
+			"type": "shell",
+			"command": "copy",
+			"args": [
+				"/y",
+				"C:\\Users\\Gadget 360\\AppData\\Roaming\\Code\\agentSessionData\\b39292ca-7335-45d1-86c6-0f6938604267\\attachments\\80336e42-8d02-4d0f-9b16-f5f373d3ba20\\Salora-logo_1.png",
+				"D:\\PH-Assignment-09\\Salora-Client\\salora-client\\public\\logo.png"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Copy uploaded logo with Node",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"-e",
+				"const fs=require('fs'); fs.copyFileSync('C:\\\\Users\\\\Gadget 360\\\\AppData\\\\Roaming\\\\Code\\\\agentSessionData\\\\b39292ca-7335-45d1-86c6-0f6938604267\\\\attachments\\\\80336e42-8d02-4d0f-9b16-f5f373d3ba20\\\\Salora-logo_1.png','D:\\\\PH-Assignment-09\\\\Salora-Client\\\\salora-client\\\\public\\\\logo.png')"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install uploaded Salora logo asset",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"copy",
+				"/y",
+				"C:\\Users\\Gadget 360\\AppData\\Roaming\\Code\\agentSessionData\\b39292ca-7335-45d1-86c6-0f6938604267\\attachments\\80336e42-8d02-4d0f-9b16-f5f373d3ba20\\Salora-logo_1.png",
+				"D:\\PH-Assignment-09\\Salora-Client\\salora-client\\public\\logo.png"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install uploaded logo from script",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\copy-logo.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify logo change",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "Verify Salora wordmark",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"run",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$tsc"
+			]
+		}
+	]
+}
