@@ -1,79 +1,75 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
 import {
+  CalendarClock,
+  Camera,
+  Check,
   Eye,
   EyeOff,
   LockKeyhole,
   Mail,
+  RotateCcw,
   UserRound,
 } from "lucide-react"
-import { useState, type FormEvent } from "react"
+import { useState } from "react"
 
 import { AuthHero } from "@/components/auth-hero"
 
 export function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false)
-  const [feedback, setFeedback] = useState("")
-  const [feedbackIsError, setFeedbackIsError] = useState(false)
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setFeedbackIsError(false)
-
-    const formData = new FormData(event.currentTarget)
-    if (formData.get("password") !== formData.get("confirmPassword")) {
-      setFeedback("Passwords do not match. Please check and try again.")
-      setFeedbackIsError(true)
-      return
-    }
-
-    setFeedback("Account registration is not connected yet.")
-  }
+  const [password, setPassword] = useState("")
+  const [profileImageName, setProfileImageName] = useState("No file chosen")
 
   return (
     <main className="grid min-h-svh bg-white md:grid-cols-2">
-      <AuthHero description="Create your account to book your next visit, pay securely, and keep every appointment in one place." />
+      <AuthHero
+        brand="Salora Membership"
+        heading="Your personal chair is one tap away."
+        description="Create a free Salora account to request grooming slots, manage appointments, and enjoy tailored men’s care."
+        highlights={[
+          { label: "Flexible time slots", icon: CalendarClock },
+          { label: "Easy rescheduling", icon: RotateCcw },
+        ]}
+      />
 
       <section className="flex items-center justify-center px-6 py-8 sm:px-10 md:px-6 md:py-6 lg:px-12">
         <div className="w-full max-w-[400px]">
           <header className="mb-5">
-            <h2 className="font-playfair text-[30px] leading-tight font-bold text-[#101828]">
+            <h2 className="font-playfair text-[32px] leading-tight font-bold text-[#101828]">
               Create your account
             </h2>
-            <p className="mt-1 text-[12px] text-[#667085]">
-              Sign up to manage your salon appointments
+            <p className="mt-1 text-[13px] text-[#667085]">
+              Join Salora to request appointments and pay online
             </p>
           </header>
 
           <button
             type="button"
-            onClick={() => {
-              setFeedback("Google sign-up is not configured yet.")
-              setFeedbackIsError(false)
-            }}
-            className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#e1e7e5] text-[12px] font-medium text-[#344054] transition-colors hover:bg-[#f8faf9]"
+            className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#e1e7e5] text-[13px] font-medium text-[#344054] transition-colors hover:bg-[#f8faf9]"
           >
-            <span
-              aria-hidden="true"
-              className="flex size-5 items-center justify-center rounded-full bg-[#e5f3f0] text-[11px] font-bold text-[#168477]"
-            >
-              G
-            </span>
-            Continue with Google
+            <Image
+              src="/google-logo.svg"
+              alt=""
+              width={16}
+              height={16}
+              unoptimized
+            />
+            Sign up with Google
           </button>
 
-          <div className="my-4 flex items-center gap-3 text-[10px] text-[#98a2b3]">
+          <div className="my-4 flex items-center gap-3 text-[11px] text-[#98a2b3]">
             <span className="h-px flex-1 bg-[#e4e7ec]" />
             or sign up with email
             <span className="h-px flex-1 bg-[#e4e7ec]" />
           </div>
 
-          <form className="space-y-2.5" onSubmit={handleSubmit}>
+          <form className="space-y-2.5" onSubmit={(event) => event.preventDefault()}>
             <div>
               <label
                 htmlFor="fullName"
-                className="mb-1 block text-[10px] font-semibold text-[#344054]"
+                className="mb-1 block text-[11px] font-semibold text-[#344054]"
               >
                 Full name
               </label>
@@ -84,9 +80,9 @@ export function SignUpForm() {
                   name="fullName"
                   type="text"
                   autoComplete="name"
-                  placeholder="Your full name"
+                  placeholder="Rahim Uddin"
                   required
-                  className="h-full min-w-0 flex-1 bg-transparent text-[11px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
+                  className="h-full min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />
               </div>
             </div>
@@ -94,7 +90,7 @@ export function SignUpForm() {
             <div>
               <label
                 htmlFor="email"
-                className="mb-1 block text-[10px] font-semibold text-[#344054]"
+                className="mb-1 block text-[11px] font-semibold text-[#344054]"
               >
                 Email
               </label>
@@ -105,9 +101,9 @@ export function SignUpForm() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@example.com"
+                  placeholder="rahim@salora.example"
                   required
-                  className="h-full min-w-0 flex-1 bg-transparent text-[11px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
+                  className="h-full min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />
               </div>
             </div>
@@ -115,7 +111,7 @@ export function SignUpForm() {
             <div>
               <label
                 htmlFor="password"
-                className="mb-1 block text-[10px] font-semibold text-[#344054]"
+                className="mb-1 block text-[11px] font-semibold text-[#344054]"
               >
                 Password
               </label>
@@ -126,10 +122,14 @@ export function SignUpForm() {
                   name="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete="new-password"
-                  minLength={8}
-                  placeholder="Create a password"
+                  minLength={6}
+                  pattern="(?=.*[A-Z])(?=.*[a-z]).{6,}"
+                  title="Use at least 6 characters, including one uppercase and one lowercase letter."
+                  placeholder="Create a strong password"
                   required
-                  className="h-full min-w-0 flex-1 bg-transparent text-[11px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  className="h-full min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />
                 <button
                   type="button"
@@ -144,54 +144,70 @@ export function SignUpForm() {
                   )}
                 </button>
               </div>
-              <p className="mt-0.5 text-[9px] text-[#98a2b3]">
-                Use at least 8 characters.
-              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {[
+                  { label: "Min 6 characters", met: password.length >= 6 },
+                  { label: "1 uppercase", met: /[A-Z]/.test(password) },
+                  { label: "1 lowercase", met: /[a-z]/.test(password) },
+                ].map((requirement) => (
+                  <span
+                    key={requirement.label}
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] leading-none ${
+                      requirement.met
+                        ? "bg-[#e1f2ed] text-[#18776c]"
+                        : "bg-[#f2f4f7] text-[#667085]"
+                    }`}
+                  >
+                    <Check aria-hidden="true" className="size-2.5" />
+                    {requirement.label}
+                  </span>
+                ))}
+              </div>
             </div>
 
             <div>
               <label
-                htmlFor="confirmPassword"
-                className="mb-1 block text-[10px] font-semibold text-[#344054]"
+                htmlFor="profileImage"
+                className="mb-1 block text-[11px] font-semibold text-[#344054]"
               >
-                Confirm password
+                Profile image
               </label>
-              <div className="flex h-9 items-center gap-2.5 rounded-lg border border-[#dfe5e3] px-3 focus-within:border-[#168477] focus-within:ring-2 focus-within:ring-[#168477]/10">
-                <LockKeyhole aria-hidden="true" className="size-3.5 text-[#667085]" />
+              <div className="flex h-11 items-center gap-2 rounded-lg bg-[#f5f9f7] px-2.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#dff1ed] text-[#168477]">
+                  <Camera aria-hidden="true" className="size-3.5" />
+                </span>
+                <label
+                  htmlFor="profileImage"
+                  className="shrink-0 cursor-pointer rounded-full bg-[#006c61] px-2.5 py-1 text-[9px] font-semibold text-white hover:bg-[#00544c]"
+                >
+                  Choose File
+                </label>
                 <input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="new-password"
-                  minLength={8}
-                  placeholder="Re-enter your password"
-                  required
-                  className="h-full min-w-0 flex-1 bg-transparent text-[11px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
+                  id="profileImage"
+                  name="profileImage"
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  onChange={(event) =>
+                    setProfileImageName(event.target.files?.[0]?.name ?? "No file chosen")
+                  }
                 />
+                <span className="truncate text-[9px] text-[#7a8595]">
+                  {profileImageName}
+                </span>
               </div>
             </div>
 
-            {feedback && (
-              <p
-                role={feedbackIsError ? "alert" : "status"}
-                className={`text-[10px] ${
-                  feedbackIsError ? "text-[#b42318]" : "text-[#667085]"
-                }`}
-              >
-                {feedback}
-              </p>
-            )}
-
             <button
               type="submit"
-              className="h-10 w-full rounded-full bg-[#006c61] text-[12px] font-semibold text-white transition-colors hover:bg-[#00544c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006c61]"
+              className="h-10 w-full rounded-full bg-[#006c61] text-[13px] font-semibold text-white transition-colors hover:bg-[#00544c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#006c61]"
             >
-              Create account
+              Create Account
             </button>
           </form>
 
-          <p className="mt-4 text-center text-[10px] text-[#7a8595]">
-            Already on Salora?{" "}
+          <p className="mt-4 text-center text-[11px] text-[#7a8595]">
+            Already have an account?{" "}
             <Link
               href="/sign-in"
               className="font-semibold text-[#006c61] hover:underline"

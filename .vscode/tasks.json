@@ -185,6 +185,16 @@
 				"$tsc"
 			],
 			"group": "build"
+		},
+		{
+			"label": "Download membership hero image",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\Gadget 360\\.copilot\\session-state\\cae0b4d9-d182-4d19-9839-01734d0e47bd\\files\\download-membership-hero.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }
