@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 import { useRouter } from "next/navigation"
 import {
   CreditCard,
@@ -62,6 +63,20 @@ export function SignInForm() {
     router.refresh()
   }
 
+  async function handleGoogleSignIn() {
+    setFeedback("")
+    const { data, error } = await authClient.signIn.social({
+      provider: "google",
+      callbackURL: "/",
+      errorCallbackURL: "/sign-in",
+    })
+    if (error) {
+      setFeedback(error.message || "Google sign-in failed.")
+      toast.error(error.message || "Google sign-in failed.")
+    }
+    if (data?.url) window.location.assign(data.url)
+  }
+
   return (
     <main className="grid min-h-svh bg-white md:grid-cols-2">
       <AuthHero
@@ -74,7 +89,14 @@ export function SignInForm() {
         ]}
       />
 
-      <section className="flex items-center justify-center px-6 py-8 sm:px-10 md:px-6 md:py-6 lg:px-12">
+      <section className="relative flex items-center justify-center px-6 py-8 sm:px-10 md:px-6 md:py-6 lg:px-12">
+        <Link
+          href="/"
+          className="absolute top-6 right-6 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#667085] transition-colors hover:text-[#006c61] sm:right-10 md:right-6 lg:right-12"
+        >
+          <ArrowLeft aria-hidden="true" className="size-3.5" />
+          Back to Home
+        </Link>
         <div className="w-full max-w-[400px]">
           <header className="mb-5">
             <h2 className="font-playfair text-[30px] leading-tight font-bold text-[#101828]">
@@ -87,7 +109,7 @@ export function SignInForm() {
 
           <button
             type="button"
-            onClick={() => setFeedback("Google sign-in is not configured yet.")}
+            onClick={handleGoogleSignIn}
             className="flex h-10 w-full items-center justify-center gap-2 rounded-full border border-[#e1e7e5] text-[12px] font-medium text-[#344054] transition-colors hover:bg-[#f8faf9]"
           >
             <Image

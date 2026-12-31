@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -14,6 +14,8 @@ import {
 } from "lucide-react"
 
 import { Logo } from "@/components/logo"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 const navItems = [
@@ -28,6 +30,16 @@ const navItems = [
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
+  const session = authClient.useSession()
+  useEffect(() => {
+    const refreshProfile = () => session.refetch()
+    window.addEventListener("salora-profile-updated", refreshProfile)
+    return () =>
+      window.removeEventListener("salora-profile-updated", refreshProfile)
+  }, [session])
+  const user = session.data?.user
+  const profileName = user?.name || "Customer"
+  const profileInitial = profileName.charAt(0).toUpperCase()
 
   return (
     <div className="flex h-full flex-col justify-between bg-white">
@@ -83,12 +95,15 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-[#EAECF0] p-4">
         <div className="flex items-center gap-3 px-1">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F6258] text-xs font-semibold text-white">
-            C
-          </div>
+          <Avatar className="size-9">
+            {user?.image && <AvatarImage src={user.image} alt="" />}
+            <AvatarFallback className="bg-[#e5f3f0] text-xs text-[#168477]">
+              {profileInitial}
+            </AvatarFallback>
+          </Avatar>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-[#101828]">
-              Customer
+              {profileName}
             </p>
             <p className="truncate text-xs text-[#667085]">Customer</p>
           </div>

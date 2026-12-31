@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
@@ -16,7 +16,8 @@ import {
 } from "lucide-react"
 
 import { Logo } from "@/components/logo"
-import { ADMIN_PROFILE } from "@/lib/admin-data"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 const NAV_ITEMS = [
@@ -34,6 +35,16 @@ const NAV_ITEMS = [
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
+  const session = authClient.useSession()
+  useEffect(() => {
+    const refreshProfile = () => session.refetch()
+    window.addEventListener("salora-profile-updated", refreshProfile)
+    return () =>
+      window.removeEventListener("salora-profile-updated", refreshProfile)
+  }, [session])
+  const user = session.data?.user
+  const profileName = user?.name || "Admin"
+  const profileInitial = profileName.charAt(0).toUpperCase()
 
   return (
     <div className="flex h-full flex-col justify-between bg-white">
@@ -80,15 +91,18 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
       <div className="border-t border-[#EAECF0] p-4">
         <div className="flex items-center gap-3 px-1">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#101828] text-xs font-semibold text-white">
-            {ADMIN_PROFILE.initial}
-          </div>
+          <Avatar className="size-9">
+            {user?.image && <AvatarImage src={user.image} alt="" />}
+            <AvatarFallback className="bg-[#101828] text-xs text-white">
+              {profileInitial}
+            </AvatarFallback>
+          </Avatar>
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-[#101828]">
-              {ADMIN_PROFILE.name}
+              {profileName}
             </p>
             <p className="truncate text-xs text-[#667085]">
-              {ADMIN_PROFILE.role}
+              Admin
             </p>
           </div>
         </div>

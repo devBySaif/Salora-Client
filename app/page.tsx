@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Suspense } from "react"
 import { ChevronDown, Grid2X2, Search } from "lucide-react"
 import { BookingSteps } from "@/components/booking-steps"
@@ -152,6 +153,14 @@ export default function Page() {
             >
               <FeaturedServices />
             </Suspense>
+          </div>
+          <div className="mt-7 flex justify-center">
+            <Link
+              href="/services"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-[#006c61] px-6 text-[11px] font-semibold text-white transition-colors hover:bg-[#00544c]"
+            >
+              View All Services
+            </Link>
           </div>
         </div>
       </section>

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { useToast } from "@/components/toast-provider"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { authClient } from "@/lib/auth-client"
 
 export default function CustomerProfilePage() {
   const toast = useToast()
@@ -11,6 +13,7 @@ export default function CustomerProfilePage() {
   const [phone, setPhone] = useState("")
   const [image, setImage] = useState("")
   const [saving, setSaving] = useState(false)
+  const session = authClient.useSession()
   const serverUrl =
     process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"
 
@@ -44,15 +47,18 @@ export default function CustomerProfilePage() {
       <div className="p-6 sm:p-8">
         <section className="mx-auto max-w-[740px] rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7">
           <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E6F4F1] text-lg font-semibold text-[#0F6258]">
-              C
-            </div>
+            <Avatar className="size-14">
+              {image && <AvatarImage src={image} alt="" />}
+              <AvatarFallback className="bg-[#E6F4F1] text-lg text-[#0F6258]">
+                {(name || "C").charAt(0).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
             <div>
               <h2 className="font-playfair text-xl font-bold text-[#101828]">
-                Customer
+                {name || (session.data?.user?.role === "admin" ? "Admin" : "Customer")}
               </h2>
               <p className="mt-1 text-xs text-[#667085]">
-                Customer
+                {session.data?.user?.role === "admin" ? "Admin" : "Customer"}
               </p>
             </div>
           </div>
@@ -90,7 +96,19 @@ export default function CustomerProfilePage() {
                 if (!response.ok) {
                   throw new Error(result.message || "Profile update failed")
                 }
+                const sessionUpdate = await authClient.updateUser({
+                  name,
+                  image: imageUrl,
+                })
+                if (sessionUpdate.error) {
+                  throw new Error(
+                    sessionUpdate.error.message || "Session update failed",
+                  )
+                }
+                await session.refetch()
+                window.dispatchEvent(new Event("salora-profile-updated"))
                 setSaved(true)
+                setImage(imageUrl)
                 toast.success("Profile saved.")
               } catch (error) {
                 toast.error(
@@ -140,6 +158,16 @@ export default function CustomerProfilePage() {
               />
             </label>
 
+            <label className="block text-xs font-semibold text-[#344054]">
+              Profile image (optional)
+              <input
+                name="profile-image"
+                type="file"
+                accept="image/*"
+                className="mt-2 block text-xs"
+              />
+            </label>
+
             <div className="flex items-center justify-between gap-4 pt-2">
               <p
                 role="status"
@@ -156,15 +184,6 @@ export default function CustomerProfilePage() {
               </button>
             </div>
           </form>
-          <label className="mt-5 block text-xs font-semibold text-[#344054]">
-            Profile image (optional)
-            <input
-              name="profile-image"
-              type="file"
-              accept="image/*"
-              className="mt-2 block text-xs"
-            />
-          </label>
         </section>
       </div>
     </>
