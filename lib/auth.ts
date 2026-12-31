@@ -10,6 +10,7 @@ if (!mongoUri) {
 
 const globalForMongo = globalThis as typeof globalThis & {
     __saloraMongoClient?: MongoClient;
+    __saloraMongoPromise?: Promise<MongoClient>;
 };
 
 const client =
@@ -22,6 +23,19 @@ const client =
 if (!globalForMongo.__saloraMongoClient) {
     globalForMongo.__saloraMongoClient = client;
 }
+
+export function ensureMongoConnected(): Promise<MongoClient> {
+    if (!globalForMongo.__saloraMongoPromise) {
+        globalForMongo.__saloraMongoPromise = client.connect().catch((err) => {
+            globalForMongo.__saloraMongoPromise = undefined;
+            throw err;
+        });
+    }
+    return globalForMongo.__saloraMongoPromise;
+}
+
+// Kick off connection immediately on cold start without blocking ESM evaluation
+void ensureMongoConnected().catch(() => undefined);
 
 const db = client.db("salora");
 
