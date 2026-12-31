@@ -3,11 +3,26 @@ import { MongoClient } from "mongodb";
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { jwt } from "better-auth/plugins";
 
-if (!process.env.MONGODB_URI) {
+const mongoUri = process.env.MONGODB_URI;
+if (!mongoUri) {
     throw new Error("MONGODB_URI is required");
 }
 
-const client = new MongoClient(process.env.MONGODB_URI);
+const globalForMongo = globalThis as typeof globalThis & {
+    __saloraMongoClient?: MongoClient;
+};
+
+const client =
+    globalForMongo.__saloraMongoClient ??
+    new MongoClient(mongoUri, {
+        maxPoolSize: 10,
+        serverSelectionTimeoutMS: 5000,
+    });
+
+if (!globalForMongo.__saloraMongoClient) {
+    globalForMongo.__saloraMongoClient = client;
+}
+
 const db = client.db("salora");
 
 export const auth = betterAuth({
@@ -38,6 +53,6 @@ export const auth = betterAuth({
             },
         },
     },
-    database: mongodbAdapter(db),
+    database: mongodbAdapter(db, { client }),
     plugins: [jwt()],
 });
