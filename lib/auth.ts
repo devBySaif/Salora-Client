@@ -17,7 +17,8 @@ const client =
     globalForMongo.__saloraMongoClient ??
     new MongoClient(mongoUri, {
         maxPoolSize: 10,
-        serverSelectionTimeoutMS: 5000,
+        serverSelectionTimeoutMS: 30000,
+        connectTimeoutMS: 30000,
     });
 
 if (!globalForMongo.__saloraMongoClient) {
