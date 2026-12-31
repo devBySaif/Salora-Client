@@ -78,7 +78,7 @@ export default function Page() {
           sizes="100vw"
           className="object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#071b38]/19 via-[#09264c]/17 to-[#071b38]/31" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#071b38]/55 via-[#09264c]/50 to-[#071b38]/65" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[610px] flex-col items-center">
           <h1 className="font-playfair text-[38px] leading-tight font-bold text-white sm:text-[42px]">
