@@ -98,7 +98,10 @@ export function BookingSteps() {
   }, [activeStep])
 
   return (
-    <section className="bg-[#e7efed] px-5 py-12 sm:py-14">
+    <section
+      id="how-it-works"
+      className="scroll-mt-14 bg-[#e7efed] px-5 py-12 sm:py-14"
+    >
       <div className="mx-auto max-w-[760px]">
         <header className="text-center">
           <h2 className="font-playfair text-[28px] leading-tight font-bold text-[#101828]">

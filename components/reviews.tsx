@@ -1,13 +1,49 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Star } from "lucide-react"
+import {
+  Camera,
+  Link as LinkIcon,
+  MessageCircle,
+  Star,
+} from "lucide-react"
 
 const reviews: Array<{
   name: string
   service: string
   quote: string
   initial: string
-}> = []
+}> = [
+  {
+    name: "Rahim Uddin",
+    service: "Classic Haircut",
+    quote: "Booking was easy and my cut started right on time. Clean fade, exactly what I asked for.",
+    initial: "R",
+  },
+  {
+    name: "Tanvir Ahmed",
+    service: "Hot Towel Shave",
+    quote: "The hot towel shave was relaxing and very neat. I will book this again.",
+    initial: "T",
+  },
+  {
+    name: "Arif Chowdhury",
+    service: "Groom Package",
+    quote: "I booked before my wedding. The team was patient and the styling lasted all day.",
+    initial: "A",
+  },
+  {
+    name: "Kamal Hossain",
+    service: "Beard Trim",
+    quote: "The shape was sharp and the appointment was smooth from booking to finish.",
+    initial: "K",
+  },
+  {
+    name: "Sajid Rahman",
+    service: "Hair Styling",
+    quote: "Great styling and friendly service. I left the salon feeling ready for my event.",
+    initial: "S",
+  },
+]
 
 function ReviewCards({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -82,11 +118,6 @@ export function Reviews() {
           className="review-marquee overflow-hidden"
         >
           <div className="review-marquee-track flex w-max">
-            {reviews.length === 0 && (
-              <p className="w-[calc(100vw-40px)] text-center text-[11px] text-[#667085]">
-                Reviews will appear here.
-              </p>
-            )}
             <ReviewCards />
             <ReviewCards hidden />
           </div>
@@ -98,7 +129,7 @@ export function Reviews() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#071a17] text-white">
+    <footer id="about" className="scroll-mt-14 bg-[#071a17] text-white">
       <div className="mx-auto grid max-w-[1120px] gap-8 px-5 py-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.2fr_1.2fr] lg:gap-10">
         <div>
           <Link href="/" aria-label="Salora — home" className="inline-flex items-center gap-2">
@@ -146,12 +177,22 @@ export function Footer() {
           <h2 className="mb-2 text-[10px] font-semibold text-white">Contact</h2>
           <p>Contact information will appear here.</p>
           <h3 className="mt-3 mb-1 text-[10px] font-semibold text-white">Follow us</h3>
-          <p>Social links will appear here.</p>
+          <div className="mt-1 flex items-center gap-3 text-white/75">
+            <span aria-label="Facebook" title="Facebook">
+              <MessageCircle className="size-4" />
+            </span>
+            <span aria-label="Instagram" title="Instagram">
+              <Camera className="size-4" />
+            </span>
+            <span aria-label="LinkedIn" title="LinkedIn">
+              <LinkIcon className="size-4" />
+            </span>
+          </div>
         </div>
 
         <div className="text-[9px] leading-relaxed text-white/70">
           <h2 className="mb-2 text-[10px] font-semibold text-white">Visit us</h2>
-          <p>Address will appear here.</p>
+          <p>House 21, Road 8, Dhanmondi, Dhaka 1209, Bangladesh</p>
           <h3 className="mt-3 mb-1 text-[10px] font-semibold text-white">Opening hours</h3>
           <p>Opening hours will appear here.</p>
         </div>

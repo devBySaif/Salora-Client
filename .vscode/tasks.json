@@ -187,6 +187,16 @@
 			"group": "build"
 		},
 		{
+			"label": "Copy attached banner images",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"copy-attached-banner-images.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
 			"label": "Download membership hero image",
 			"type": "shell",
 			"command": "node.exe",

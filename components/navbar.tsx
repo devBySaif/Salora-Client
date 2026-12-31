@@ -40,6 +40,9 @@ type NavbarProps = {
 const defaultLinks: NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "Browse Services", href: "/services" },
+  { label: "Category", href: "/#categories" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "About Us", href: "/#about" },
 ]
 
 function isActive(pathname: string | null, href: string) {

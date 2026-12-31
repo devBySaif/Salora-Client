@@ -36,7 +36,7 @@ export default function Page() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-top"
+          className="object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#071b38]/55 via-[#09264c]/50 to-[#071b38]/65" />
 
@@ -99,7 +99,7 @@ export default function Page() {
 
       <section
         id="categories"
-        className="relative z-20 mx-2 -mt-8 rounded-t-[32px] border border-[#dce8ef] bg-[#e7efed] px-5 py-11 text-center shadow-[0_-1px_0_rgba(255,255,255,0.8)] sm:mx-0"
+        className="relative z-20 mx-2 -mt-8 scroll-mt-14 rounded-t-[32px] border border-[#dce8ef] bg-[#e7efed] px-5 py-11 text-center shadow-[0_-1px_0_rgba(255,255,255,0.8)] sm:mx-0"
       >
         <h2 className="font-playfair text-[31px] leading-tight font-bold text-[#101828]">
           Explore by category
