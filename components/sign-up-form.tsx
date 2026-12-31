@@ -50,7 +50,7 @@ export function SignUpForm() {
       return
     }
 
-    router.push("/customer")
+    router.push("/sign-in")
     router.refresh()
   }
 

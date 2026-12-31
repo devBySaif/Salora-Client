@@ -2,11 +2,13 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { LogOut, Menu, X } from "lucide-react"
+import { usePathname, useRouter } from "next/navigation"
+import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
 
 import { Logo } from "@/components/logo"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Button, buttonVariants } from "@/components/ui/button"
+import { authClient } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 export type NavLinkItem = {
@@ -17,6 +19,8 @@ export type NavLinkItem = {
 export type NavbarUser = {
   name: string
   email?: string
+  image?: string | null
+  role?: string
 }
 
 type NavbarProps = {
@@ -54,14 +58,44 @@ export function Navbar({
   logoHref = "/",
   signInHref = "/sign-in",
   signUpHref = "/sign-up",
-  user = null,
+  user,
   onSignOut,
   className,
 }: NavbarProps) {
   const pathname = usePathname()
+  const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [profileOpen, setProfileOpen] = useState(false)
+  const session = authClient.useSession()
 
   const closeMobile = () => setMobileOpen(false)
+  const sessionUser = session.data?.user
+  const resolvedUser =
+    user === undefined
+      ? sessionUser
+        ? {
+            name: sessionUser.name,
+            email: sessionUser.email,
+            image: sessionUser.image,
+            role: sessionUser.role,
+          }
+        : null
+      : user
+
+  const handleSignOut = async () => {
+    if (onSignOut) {
+      onSignOut()
+      return
+    }
+    await fetch("/api/auth/sign-out", {
+      method: "POST",
+      credentials: "include",
+      headers: { Origin: window.location.origin },
+    }).catch(() => undefined)
+    setProfileOpen(false)
+    router.push("/sign-in")
+    window.location.assign("/sign-in")
+  }
 
   return (
     <header
@@ -104,26 +138,53 @@ export function Navbar({
 
         {/* Right: auth actions */}
         <div className="flex items-center justify-end">
-          {user ? (
-            <div className="hidden items-center gap-4 md:flex">
-              <span
-                className="flex items-center gap-2.5 text-sm font-medium text-[#101828]"
-                title={user.email}
-              >
-                <span className="flex size-9 items-center justify-center rounded-full bg-[#005f54] text-sm font-semibold text-white">
-                  {user.name.charAt(0).toUpperCase()}
-                </span>
-                <span className="max-w-36 truncate">{user.name}</span>
-              </span>
-              <Button
+          {resolvedUser ? (
+            <div className="relative hidden items-center gap-4 md:flex">
+              <button
                 type="button"
-                variant="ghost"
-                onClick={onSignOut}
-                className="gap-1.5 rounded-full text-[15px] font-medium text-gray-600 hover:text-[#005f54]"
+                onClick={() => setProfileOpen((open) => !open)}
+                aria-expanded={profileOpen}
+                aria-haspopup="menu"
+                className="flex items-center gap-2.5 text-sm font-medium text-[#101828]"
+                title={resolvedUser.email}
               >
-                <LogOut aria-hidden="true" />
-                Sign Out
-              </Button>
+                <Avatar>
+                  {resolvedUser.image && (
+                    <AvatarImage src={resolvedUser.image} alt="" />
+                  )}
+                  <AvatarFallback>
+                    {resolvedUser.name.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="max-w-36 truncate">{resolvedUser.name}</span>
+                <ChevronDown aria-hidden="true" className="size-4 text-[#667085]" />
+              </button>
+
+              {profileOpen && (
+                <div
+                  role="menu"
+                  className="absolute top-12 right-0 w-44 rounded-xl border border-[#e4e7ec] bg-white p-1.5 shadow-lg"
+                >
+                  <Link
+                    href={resolvedUser.role === "admin" ? "/admin" : "/customer"}
+                    role="menuitem"
+                    onClick={() => setProfileOpen(false)}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#344054] hover:bg-[#f4f7f6]"
+                  >
+                    <LayoutDashboard aria-hidden="true" className="size-4" />
+                    Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={handleSignOut}
+                    className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#b42318] hover:bg-[#fef3f2]"
+                  >
+                    <LogOut aria-hidden="true" className="size-4" />
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           ) : (
             <div className="hidden items-center gap-6 md:flex">
@@ -185,26 +246,41 @@ export function Navbar({
             })}
           </div>
 
-          {user ? (
-            <div className="mt-4 flex items-center justify-between gap-4">
+          {resolvedUser ? (
+            <div className="mt-4 flex flex-col gap-3">
               <span className="flex items-center gap-2.5 text-sm font-medium text-[#101828]">
-                <span className="flex size-9 items-center justify-center rounded-full bg-[#005f54] text-sm font-semibold text-white">
-                  {user.name.charAt(0).toUpperCase()}
-                </span>
-                <span className="max-w-44 truncate">{user.name}</span>
+                <Avatar>
+                  {resolvedUser.image && (
+                    <AvatarImage src={resolvedUser.image} alt="" />
+                  )}
+                  <AvatarFallback>
+                    {resolvedUser.name.charAt(0).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="max-w-44 truncate">{resolvedUser.name}</span>
               </span>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => {
-                  closeMobile()
-                  onSignOut?.()
-                }}
-                className="gap-1.5 rounded-full font-medium text-gray-600"
-              >
-                <LogOut aria-hidden="true" />
-                Sign Out
-              </Button>
+              <div className="flex items-center gap-3">
+                <Link
+                  href={resolvedUser.role === "admin" ? "/admin" : "/customer"}
+                  onClick={closeMobile}
+                  className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full border border-[#dfe5e3] text-sm font-medium text-[#344054]"
+                >
+                  <LayoutDashboard aria-hidden="true" className="size-4" />
+                  Dashboard
+                </Link>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => {
+                    closeMobile()
+                    handleSignOut()
+                  }}
+                  className="h-10 flex-1 gap-2 rounded-full font-medium text-[#b42318]"
+                >
+                  <LogOut aria-hidden="true" />
+                  Logout
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="mt-4 flex items-center gap-3">
