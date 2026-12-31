@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { ChevronDown, Clock3, Grid2X2, Search } from "lucide-react"
+import { BookingSteps } from "@/components/booking-steps"
 
 const categories = [
   { name: "Haircut", image: "/categories/haircut.jpg" },
@@ -76,7 +77,7 @@ export default function Page() {
           sizes="100vw"
           className="object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#071b38]/55 via-[#09264c]/53 to-[#071b38]/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#071b38]/19 via-[#09264c]/17 to-[#071b38]/31" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[610px] flex-col items-center">
           <h1 className="font-playfair text-[38px] leading-tight font-bold text-white sm:text-[42px]">
@@ -232,6 +233,8 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      <BookingSteps />
     </main>
   )
 }
