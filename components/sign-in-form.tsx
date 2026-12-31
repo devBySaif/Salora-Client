@@ -53,7 +53,7 @@ export function SignInForm() {
     }
 
     setSubmitting(false)
-    router.push(user?.role === "admin" ? "/admin" : "/customer")
+    router.push("/")
     router.refresh()
   }
 

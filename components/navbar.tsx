@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
@@ -66,6 +66,7 @@ export function Navbar({
   const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
+  const profileRef = useRef<HTMLDivElement>(null)
   const session = authClient.useSession()
 
   const closeMobile = () => setMobileOpen(false)
@@ -96,6 +97,31 @@ export function Navbar({
     router.push("/sign-in")
     window.location.assign("/sign-in")
   }
+
+  useEffect(() => {
+    if (!profileOpen) return
+
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (
+        profileRef.current &&
+        !profileRef.current.contains(event.target as Node)
+      ) {
+        setProfileOpen(false)
+      }
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfileOpen(false)
+    }
+
+    document.addEventListener("mousedown", closeOnOutsideClick)
+    document.addEventListener("keydown", closeOnEscape)
+
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick)
+      document.removeEventListener("keydown", closeOnEscape)
+    }
+  }, [profileOpen])
 
   return (
     <header
@@ -139,7 +165,10 @@ export function Navbar({
         {/* Right: auth actions */}
         <div className="flex items-center justify-end">
           {resolvedUser ? (
-            <div className="relative hidden items-center gap-4 md:flex">
+            <div
+              ref={profileRef}
+              className="relative hidden items-center gap-4 md:flex"
+            >
               <button
                 type="button"
                 onClick={() => setProfileOpen((open) => !open)}
@@ -163,7 +192,7 @@ export function Navbar({
               {profileOpen && (
                 <div
                   role="menu"
-                  className="absolute top-12 right-0 w-44 rounded-xl border border-[#e4e7ec] bg-white p-1.5 shadow-lg"
+                  className="profile-menu absolute top-12 right-0 w-44 rounded-xl border border-[#e4e7ec] bg-white p-1.5 shadow-lg"
                 >
                   <Link
                     href={resolvedUser.role === "admin" ? "/admin" : "/customer"}
