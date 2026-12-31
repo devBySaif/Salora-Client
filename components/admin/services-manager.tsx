@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react"
 import Image from "next/image"
-import { Plus } from "lucide-react"
+import { Plus, Search } from "lucide-react"
 
 import { ActionPill } from "@/components/admin/action-pill"
 import { AdminPageHeader } from "@/components/admin/admin-page-header"
@@ -47,6 +47,8 @@ const EMPTY_FORM: FormState = {
 export function ServicesManager() {
   const [services, setServices] = useState<AdminService[]>(INITIAL_SERVICES)
   const [form, setForm] = useState<FormState>(EMPTY_FORM)
+  const [searchTerm, setSearchTerm] = useState("")
+  const [appliedSearch, setAppliedSearch] = useState("")
   const formRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -121,6 +123,15 @@ export function ServicesManager() {
     if (fileInputRef.current) fileInputRef.current.value = ""
   }
 
+  const filteredServices = services.filter((service) => {
+    const query = appliedSearch.trim().toLowerCase()
+    if (!query) return true
+    return (
+      service.name.toLowerCase().includes(query) ||
+      service.category.toLowerCase().includes(query)
+    )
+  })
+
   return (
     <>
       <AdminPageHeader
@@ -133,8 +144,35 @@ export function ServicesManager() {
         }
       />
 
-      <div className="space-y-6 p-6 sm:p-8">
-        <AdminTable>
+      <div className="flex flex-col gap-6 p-6 sm:p-8">
+        <div className="order-2 space-y-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end">
+            <div className="flex h-9 items-center gap-2 rounded-full border border-[#EAECF0] bg-white px-3.5 sm:w-[250px]">
+              <Search className="h-3.5 w-3.5 shrink-0 text-[#98A2B3]" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    setAppliedSearch(searchTerm)
+                  }
+                }}
+                placeholder="Search services"
+                aria-label="Search services"
+                className="min-w-0 flex-1 bg-transparent text-xs text-[#101828] outline-none placeholder:text-[#98A2B3]"
+              />
+            </div>
+            <ActionPill
+              size="md"
+              onClick={() => setAppliedSearch(searchTerm)}
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span>Search</span>
+            </ActionPill>
+          </div>
+
+          <AdminTable>
           <AdminTableHeader>
             <AdminTableHead>Service</AdminTableHead>
             <AdminTableHead>Category</AdminTableHead>
@@ -144,7 +182,7 @@ export function ServicesManager() {
             <AdminTableHead className="text-right">Actions</AdminTableHead>
           </AdminTableHeader>
           <AdminTableBody>
-            {services.map((service) => (
+            {filteredServices.map((service) => (
               <AdminTableRow key={service.id}>
                 <AdminTableCell>
                   <div className="flex items-center gap-3">
@@ -197,11 +235,12 @@ export function ServicesManager() {
               </AdminTableRow>
             ))}
           </AdminTableBody>
-        </AdminTable>
+          </AdminTable>
+        </div>
 
         <section
           ref={formRef}
-          className="rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7"
+          className="order-1 rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7"
         >
           <h2 className="font-playfair text-2xl font-bold tracking-tight text-[#101828]">
             Add or update service

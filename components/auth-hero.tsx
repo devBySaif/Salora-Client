@@ -15,7 +15,7 @@ export function AuthHero({
   heading,
   description,
   highlights,
-  imageSrc = "/banner.png",
+  imageSrc = "/banner.png?auth=1",
 }: AuthHeroProps) {
   return (
     <aside className="relative hidden min-h-svh items-end overflow-hidden px-6 py-8 md:flex md:px-7 md:py-9 lg:px-12 lg:py-12">
@@ -24,10 +24,11 @@ export function AuthHero({
         alt=""
         fill
         priority
+        unoptimized
         sizes="(min-width: 768px) 50vw, 100vw"
         className="object-cover object-center"
       />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#032c28]/38 via-[#062b28]/34 to-[#071c1b]/48" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#032c28]/55 via-[#062b28]/50 to-[#071c1b]/65" />
 
       <div className="absolute top-6 left-6 z-10 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/20 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-sm sm:left-10 md:left-7 lg:left-12">
         <Scissors aria-hidden="true" className="size-3" />

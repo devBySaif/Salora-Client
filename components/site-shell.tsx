@@ -2,18 +2,20 @@
 
 import { usePathname } from "next/navigation"
 
-import { Footer } from "@/components/reviews"
 import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/reviews"
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const isAuthPage = pathname === "/sign-in" || pathname === "/sign-up"
+  const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/")
+  const hideChrome = isAuthPage || isAdminPage
 
   return (
     <>
-      {!isAuthPage && <Navbar />}
+      {!hideChrome && <Navbar />}
       {children}
-      {!isAuthPage && <Footer />}
+      {!hideChrome && <Footer />}
     </>
   )
 }

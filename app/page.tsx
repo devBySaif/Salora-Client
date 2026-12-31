@@ -69,7 +69,7 @@ const featuredServices = [
 export default function Page() {
   return (
     <main className="min-h-svh bg-white">
-      <section className="relative flex min-h-[470px] items-center justify-center overflow-hidden px-5 text-center sm:min-h-[520px]">
+      <section className="relative flex min-h-[500px] items-center justify-center overflow-hidden px-5 text-center sm:min-h-[550px]">
         <Image
           src="/banner.png"
           alt=""
