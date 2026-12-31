@@ -1,6 +1,7 @@
 import Image from "next/image"
 import { ChevronDown, Clock3, Grid2X2, Search } from "lucide-react"
 import { BookingSteps } from "@/components/booking-steps"
+import { Reviews } from "@/components/reviews"
 
 const categories = [
   { name: "Haircut", image: "/categories/haircut.jpg" },
@@ -235,6 +236,7 @@ export default function Page() {
       </section>
 
       <BookingSteps />
+      <Reviews />
     </main>
   )
 }

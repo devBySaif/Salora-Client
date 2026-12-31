@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { Scissors } from "lucide-react"
+import { Scissors, Sparkles } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 const steps = [
@@ -125,21 +125,26 @@ export function BookingSteps() {
           <ol className="relative pt-9">
             {steps.map((step, index) => {
               const isLeft = index % 2 === 0
+              const isActive = index === activeStep
 
               return (
                 <li
                   key={step.title}
-                  className="grid min-h-[106px] grid-cols-[minmax(0,1fr)_42px_minmax(0,1fr)] items-center gap-1 sm:min-h-[92px] sm:gap-2"
+                  className="grid min-h-[116px] grid-cols-[minmax(0,1fr)_42px_minmax(0,1fr)] items-center gap-1 sm:min-h-[104px] sm:gap-2"
                 >
                   <article
                     ref={(element) => {
                       cardRefs.current[index] = element
                     }}
-                    className={`col-span-1 row-start-1 flex min-w-0 items-center gap-2 rounded-full bg-white p-2 shadow-[0_2px_5px_rgba(16,24,40,0.12)] sm:gap-3 ${
+                    className={`relative col-span-1 row-start-1 flex min-w-0 items-center gap-2 rounded-full bg-white p-2.5 transition-all duration-500 motion-reduce:transition-none sm:gap-3 sm:p-3 ${
                       isLeft ? "col-start-1" : "col-start-3"
+                    } ${
+                      isActive
+                        ? "z-10 scale-[1.025] ring-2 ring-[#66a99e] shadow-[0_0_26px_rgba(0,108,97,0.25)]"
+                        : "shadow-[0_2px_5px_rgba(16,24,40,0.12)]"
                     }`}
                   >
-                    <div className="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#dce9e5] sm:size-14">
+                    <div className="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-white bg-[#dce9e5] sm:size-16">
                       <Image
                         src={step.image}
                         alt={step.alt}
@@ -148,17 +153,23 @@ export function BookingSteps() {
                         className="object-cover"
                       />
                     </div>
-                    <div className="min-w-0 py-1 pr-1">
-                      <h3 className="text-[10px] leading-tight font-semibold text-[#101828] sm:text-[11px]">
+                    <div className="min-w-0 py-1 pr-5">
+                      <h3 className="text-[10px] leading-tight font-semibold text-[#101828] sm:text-[12px]">
                         {step.title}
                       </h3>
-                      <p className="mt-1 line-clamp-2 text-[8px] leading-[1.35] text-[#7a8595] sm:text-[9px]">
+                      <p className="mt-1 line-clamp-2 text-[8px] leading-[1.4] text-[#7a8595] sm:text-[10px]">
                         {step.description}
                       </p>
-                      <span className="mt-1 inline-flex rounded-full bg-[#dff1ed] px-2 py-0.5 text-[7px] leading-none font-medium text-[#26786d] sm:text-[8px]">
+                      <span className="mt-1.5 inline-flex rounded-full bg-[#dff1ed] px-2 py-0.5 text-[8px] leading-none font-medium text-[#26786d] sm:text-[9px]">
                         {step.status}
                       </span>
                     </div>
+                    {isActive && (
+                      <Sparkles
+                        aria-hidden="true"
+                        className="absolute top-3 right-3 size-3.5 animate-pulse text-[#c69a32] drop-shadow-[0_0_5px_rgba(198,154,50,0.55)] motion-reduce:animate-none sm:size-4"
+                      />
+                    )}
                   </article>
 
                   <span
