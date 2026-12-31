@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { Clock3 } from "lucide-react"
 
 type Service = {
@@ -45,7 +46,10 @@ export async function FeaturedServices() {
           key={String(service._id ?? service.id ?? service.serviceName)}
           className="overflow-hidden rounded-[11px] border border-[#e1e8e5] bg-white shadow-[0_2px_8px_rgba(16,24,40,0.04)]"
         >
-          <div className="relative h-[176px] bg-[#e7efed]">
+          <Link
+            href={`/services/${String(service._id ?? service.id ?? "")}`}
+            className="relative block h-[176px] bg-[#e7efed]"
+          >
             <Image
               src={service.image || "/logo.png"}
               alt={service.serviceName ?? service.name ?? "Salon service"}
@@ -53,7 +57,7 @@ export async function FeaturedServices() {
               sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
               className="object-cover"
             />
-          </div>
+          </Link>
           <div className="px-3 py-3">
             <div className="flex items-center justify-between gap-3">
               <span className="rounded-full bg-[#dff1ed] px-2 py-1 text-[9px] font-semibold text-[#26786d]">
@@ -74,12 +78,12 @@ export async function FeaturedServices() {
                 <Clock3 aria-hidden="true" className="size-3 text-[#57958d]" />
                 {service.duration} min
               </span>
-              <button
-                type="button"
+              <Link
+                href={`/services/${String(service._id ?? service.id ?? "")}`}
                 className="rounded-full border border-[#78aaa3] px-3 py-1.5 text-[9px] font-medium text-[#26786d] hover:bg-[#e7f3f1]"
               >
                 View details
-              </button>
+              </Link>
             </div>
           </div>
         </article>

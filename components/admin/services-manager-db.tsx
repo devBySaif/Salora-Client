@@ -81,6 +81,7 @@ export function ServicesManagerDb() {
   const [appliedSearch, setAppliedSearch] = useState("")
   const [loading, setLoading] = useState(true)
   const [submitting, setSubmitting] = useState(false)
+  const [deleteTarget, setDeleteTarget] = useState<AdminService | null>(null)
   const formRef = useRef<HTMLDivElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -220,6 +221,7 @@ export function ServicesManagerDb() {
         throw new Error(result.message || "Failed to delete service")
       }
       toast.success("Service deleted.")
+      setDeleteTarget(null)
       if (form.id === id) setForm(EMPTY_FORM)
       await fetchServices()
     } catch (error) {
@@ -340,7 +342,7 @@ export function ServicesManagerDb() {
                         </ActionPill>
                         <ActionPill
                           variant="danger"
-                          onClick={() => handleDelete(service.id)}
+                          onClick={() => setDeleteTarget(service)}
                         >
                           Delete
                         </ActionPill>
@@ -520,6 +522,52 @@ export function ServicesManagerDb() {
           </form>
         </section>
       </div>
+
+      {deleteTarget && (
+        <div
+          role="presentation"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#101828]/45 px-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setDeleteTarget(null)
+          }}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-service-title"
+            className="w-full max-w-[380px] rounded-2xl bg-white p-5 shadow-2xl"
+          >
+            <h2
+              id="delete-service-title"
+              className="font-playfair text-xl font-bold text-[#101828]"
+            >
+              Delete service?
+            </h2>
+            <p className="mt-2 text-sm leading-6 text-[#667085]">
+              <span className="font-medium text-[#344054]">
+                {deleteTarget.name}
+              </span>{" "}
+              will be permanently removed. This action cannot be undone.
+            </p>
+            <div className="mt-5 flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setDeleteTarget(null)}
+                className="rounded-full border border-[#dfe5e3] px-4 py-2 text-sm font-medium text-[#344054] hover:bg-[#f8faf9]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDelete(deleteTarget.id)}
+                className="rounded-full bg-[#b42318] px-4 py-2 text-sm font-medium text-white hover:bg-[#912018]"
+              >
+                Confirm Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }
