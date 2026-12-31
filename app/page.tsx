@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ChevronDown, Grid2X2, Search } from "lucide-react"
+import { ChevronDown, Clock3, Grid2X2, Search } from "lucide-react"
 
 const categories = [
   { name: "Haircut", image: "/categories/haircut.jpg" },
@@ -12,6 +12,57 @@ const categories = [
 ]
 
 const quickSearches = ["Haircut", "Beard Trim", "Shave", "Hair Styling", "Groom Packages"]
+
+const featuredServices = [
+  {
+    category: "Haircut",
+    name: "Classic Haircut",
+    description: "A consultation, clean scissor or clipper cut and style.",
+    price: "$12",
+    duration: "40 min",
+    image: "/categories/kids.jpg",
+  },
+  {
+    category: "Haircut",
+    name: "Haircut & Beard Combo",
+    description: "A fresh cut with beard shaping in one visit.",
+    price: "$18",
+    duration: "60 min",
+    image: "/banner.png",
+  },
+  {
+    category: "Beard Trim",
+    name: "Beard Trim & Shape",
+    description: "Sharp lines and an even length to suit your face.",
+    price: "$8",
+    duration: "25 min",
+    image: "/categories/beard.jpg",
+  },
+  {
+    category: "Shave",
+    name: "Hot Towel Shave",
+    description: "Warm towels, rich lather and a close razor shave.",
+    price: "$10",
+    duration: "30 min",
+    image: "/categories/shave.jpg",
+  },
+  {
+    category: "Hair Styling",
+    name: "Wash & Style",
+    description: "Hair wash, blow-dry and styling for any occasion.",
+    price: "$9",
+    duration: "30 min",
+    image: "/categories/hair-styling.jpg",
+  },
+  {
+    category: "Groom Packages",
+    name: "Groom Package",
+    description: "Haircut, shave, face care and styling for your big day.",
+    price: "$45",
+    duration: "120 min",
+    image: "/categories/packages.jpg",
+  },
+]
 
 export default function Page() {
   return (
@@ -116,6 +167,69 @@ export default function Page() {
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-[#f7faf8] px-5 py-12 sm:py-14">
+        <div className="mx-auto max-w-[1120px]">
+          <div className="text-center">
+            <h2 className="font-playfair text-[28px] leading-tight font-bold text-[#101828]">
+              Featured salon services
+            </h2>
+            <p className="mt-2 text-[11px] text-[#667085]">
+              Favourites our guests book again and again
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((service) => (
+              <article
+                key={service.name}
+                className="overflow-hidden rounded-[11px] border border-[#e1e8e5] bg-white shadow-[0_2px_8px_rgba(16,24,40,0.04)]"
+              >
+                <div className="relative h-[176px] w-full bg-[#e7efed]">
+                  <Image
+                    src={service.image}
+                    alt={service.name}
+                    fill
+                    sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+
+                <div className="px-3 py-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-[#dff1ed] px-2 py-1 text-[9px] leading-none font-semibold text-[#26786d]">
+                      {service.category}
+                    </span>
+                    <span className="text-[13px] leading-none font-bold text-[#101828]">
+                      {service.price}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 text-[12px] leading-tight font-semibold text-[#101828]">
+                    {service.name}
+                  </h3>
+                  <p className="mt-2 min-h-4 text-[10px] leading-4 text-[#7a8595]">
+                    {service.description}
+                  </p>
+
+                  <div className="mt-3 flex items-center justify-between border-t border-[#edf0ef] pt-2.5">
+                    <span className="flex items-center gap-1.5 text-[9px] text-[#7a8595]">
+                      <Clock3 aria-hidden="true" className="size-3 text-[#57958d]" />
+                      {service.duration}
+                    </span>
+                    <button
+                      type="button"
+                      className="rounded-full border border-[#78aaa3] px-3 py-1.5 text-[9px] leading-none font-medium text-[#26786d] transition-colors hover:bg-[#e7f3f1]"
+                    >
+                      View details
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </main>
