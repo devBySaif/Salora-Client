@@ -17,15 +17,19 @@ import {
 import { useState } from "react"
 
 import { AuthHero } from "@/components/auth-hero"
+import { useToast } from "@/components/toast-provider"
 import { authClient } from "@/lib/auth-client"
 
 export function SignUpForm() {
   const router = useRouter()
+  const toast = useToast()
   const [showPassword, setShowPassword] = useState(false)
   const [password, setPassword] = useState("")
   const [profileImageName, setProfileImageName] = useState("No file chosen")
   const [feedback, setFeedback] = useState("")
   const [submitting, setSubmitting] = useState(false)
+  const serverUrl =
+    process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -36,20 +40,45 @@ export function SignUpForm() {
     const name = String(formData.get("fullName") ?? "").trim()
     const email = String(formData.get("email") ?? "").trim()
     const passwordValue = String(formData.get("password") ?? "")
+    const profileFile = formData.get("profileImage")
+    let imageUrl: string | undefined
+
+    if (profileFile instanceof File && profileFile.size > 0) {
+      const uploadData = new FormData()
+      uploadData.append("file", profileFile)
+      const uploadResponse = await fetch(`${serverUrl}/api/upload/image`, {
+        method: "POST",
+        body: uploadData,
+      })
+      const uploadResult = await uploadResponse.json()
+
+      if (!uploadResponse.ok) {
+        setSubmitting(false)
+        toast.error(uploadResult.message || "Profile image upload failed.")
+        return
+      }
+      imageUrl = uploadResult.url
+    }
 
     const { error } = await authClient.signUp.email({
       name,
       email,
       password: passwordValue,
+      image: imageUrl,
     })
 
     setSubmitting(false)
 
     if (error) {
       setFeedback(error.message || "Registration failed. Please try again.")
+      toast.error(error.message || "Registration failed. Please try again.")
       return
     }
 
+    sessionStorage.setItem(
+      "salora_auth_message",
+      "Account created. Please sign in.",
+    )
     router.push("/sign-in")
     router.refresh()
   }

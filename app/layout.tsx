@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Playfair_Display } from "next/font/google"
 import "./globals.css"
 import { SiteShell } from "@/components/site-shell"
 import { ThemeProvider } from "@/components/theme-provider"
+import { AuthToast } from "@/components/auth-toast"
+import { ToastProvider } from "@/components/toast-provider"
 import { cn } from "@/lib/utils";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
@@ -30,9 +32,12 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, playfair.variable, "font-sans", geist.variable)}
     >
       <body>
-        <ThemeProvider>
-          <SiteShell>{children}</SiteShell>
-        </ThemeProvider>
+        <ToastProvider>
+          <ThemeProvider>
+            <AuthToast />
+            <SiteShell>{children}</SiteShell>
+          </ThemeProvider>
+        </ToastProvider>
       </body>
     </html>
   )

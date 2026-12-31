@@ -14,10 +14,12 @@ import {
 import { useState, type FormEvent } from "react"
 
 import { AuthHero } from "@/components/auth-hero"
+import { useToast } from "@/components/toast-provider"
 import { authClient } from "@/lib/auth-client"
 
 export function SignInForm() {
   const router = useRouter()
+  const toast = useToast()
   const [showPassword, setShowPassword] = useState(false)
   const [feedback, setFeedback] = useState("")
   const [submitting, setSubmitting] = useState(false)
@@ -39,6 +41,7 @@ export function SignInForm() {
     if (error) {
       setSubmitting(false)
       setFeedback(error.message || "Sign-in failed. Please try again.")
+      toast.error(error.message || "Sign-in failed. Please try again.")
       return
     }
 
@@ -49,10 +52,12 @@ export function SignInForm() {
       await authClient.signOut()
       setSubmitting(false)
       setFeedback("Your account is blocked. Contact the Salora administrator.")
+      toast.error("Your account is blocked. Contact the Salora administrator.")
       return
     }
 
     setSubmitting(false)
+    sessionStorage.setItem("salora_auth_message", "Welcome back.")
     router.push("/")
     router.refresh()
   }

@@ -94,6 +94,7 @@ export function Navbar({
       headers: { Origin: window.location.origin },
     }).catch(() => undefined)
     setProfileOpen(false)
+    sessionStorage.setItem("salora_auth_message", "Logged out.")
     router.push("/sign-in")
     window.location.assign("/sign-in")
   }

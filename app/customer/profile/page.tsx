@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
+import { useToast } from "@/components/toast-provider"
 
 export default function CustomerProfilePage() {
+  const toast = useToast()
   const [saved, setSaved] = useState(false)
 
   return (
@@ -34,6 +36,7 @@ export default function CustomerProfilePage() {
             onSubmit={(event) => {
               event.preventDefault()
               setSaved(true)
+              toast.success("Profile saved.")
             }}
           >
             <label className="block space-y-1.5">

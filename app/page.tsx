@@ -1,6 +1,8 @@
 import Image from "next/image"
-import { ChevronDown, Clock3, Grid2X2, Search } from "lucide-react"
+import { Suspense } from "react"
+import { ChevronDown, Grid2X2, Search } from "lucide-react"
 import { BookingSteps } from "@/components/booking-steps"
+import { FeaturedServices } from "@/components/featured-services"
 import { Reviews } from "@/components/reviews"
 
 const categories = [
@@ -21,14 +23,7 @@ const quickSearches = [
   "Spa & Massage",
 ]
 
-const featuredServices: Array<{
-  category: string
-  name: string
-  description: string
-  price: string
-  duration: string
-  image: string
-}> = []
+export const dynamic = "force-dynamic"
 
 export default function Page() {
   return (
@@ -148,58 +143,15 @@ export default function Page() {
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredServices.length === 0 && (
-              <p className="col-span-full rounded-xl border border-[#e1e8e5] bg-white px-5 py-8 text-center text-[11px] text-[#667085]">
-                Featured services will appear here.
-              </p>
-            )}
-            {featuredServices.map((service) => (
-              <article
-                key={service.name}
-                className="overflow-hidden rounded-[11px] border border-[#e1e8e5] bg-white shadow-[0_2px_8px_rgba(16,24,40,0.04)]"
-              >
-                <div className="relative h-[176px] w-full bg-[#e7efed]">
-                  <Image
-                    src={service.image}
-                    alt={service.name}
-                    fill
-                    sizes="(min-width: 1024px) 350px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-
-                <div className="px-3 py-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-[#dff1ed] px-2 py-1 text-[9px] leading-none font-semibold text-[#26786d]">
-                      {service.category}
-                    </span>
-                    <span className="text-[13px] leading-none font-bold text-[#101828]">
-                      {service.price}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-2 text-[12px] leading-tight font-semibold text-[#101828]">
-                    {service.name}
-                  </h3>
-                  <p className="mt-2 min-h-4 text-[10px] leading-4 text-[#7a8595]">
-                    {service.description}
-                  </p>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-[#edf0ef] pt-2.5">
-                    <span className="flex items-center gap-1.5 text-[9px] text-[#7a8595]">
-                      <Clock3 aria-hidden="true" className="size-3 text-[#57958d]" />
-                      {service.duration}
-                    </span>
-                    <button
-                      type="button"
-                      className="rounded-full border border-[#78aaa3] px-3 py-1.5 text-[9px] leading-none font-medium text-[#26786d] transition-colors hover:bg-[#e7f3f1]"
-                    >
-                      View details
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
+            <Suspense
+              fallback={
+                <p className="col-span-full rounded-xl border border-[#e1e8e5] bg-white px-5 py-8 text-center text-[11px] text-[#667085]">
+                  Loading featured services...
+                </p>
+              }
+            >
+              <FeaturedServices />
+            </Suspense>
           </div>
         </div>
       </section>
