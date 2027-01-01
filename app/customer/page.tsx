@@ -24,6 +24,7 @@ import { useToast } from "@/components/toast-provider"
 import { authFetch } from "@/lib/auth-client"
 
 type Appointment = {
+  id: string
   service: string
   date: string
   status: string
@@ -53,6 +54,7 @@ export default function CustomerOverviewPage() {
           servicePrice: number
           service?: { serviceName?: string }
         }) => ({
+          id: item._id,
           service: item.service?.serviceName || "Service unavailable",
           date: `${item.appointmentDate} · ${item.timeSlot}`,
           status:
@@ -99,6 +101,28 @@ export default function CustomerOverviewPage() {
       icon: Calendar,
     },
   ]
+  const unpaidConfirmed = appointments.find(
+    (item) => item.status === "Confirmed" && item.payment === "Unpaid",
+  )
+
+  const payNow = async () => {
+    if (!unpaidConfirmed) return
+    try {
+      const response = await authFetch(
+        `${serverUrl}/api/payments/create-checkout-session`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ appointmentId: unpaidConfirmed.id }),
+        },
+      )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Checkout failed")
+      window.location.assign(result.url)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Checkout failed")
+    }
+  }
   return (
     <>
       <header className="flex min-h-[56px] items-center justify-between border-b border-[#EAECF0] bg-white px-6 py-3 sm:px-8">
@@ -138,11 +162,15 @@ export default function CustomerOverviewPage() {
               <Banknote className="h-3.5 w-3.5" />
             </span>
             <p className="text-xs font-semibold text-[#101828]">
-              Confirmed appointments awaiting payment will appear here.
+              {unpaidConfirmed
+                ? `${unpaidConfirmed.service} awaits payment`
+                : "Confirmed appointments awaiting payment will appear here."}
             </p>
           </div>
           <button
             type="button"
+            onClick={payNow}
+            disabled={!unpaidConfirmed}
             className="rounded-full bg-[#0F6258] px-4 py-2 text-[10px] font-medium text-white hover:bg-[#0B4D45]"
           >
             Pay Now
