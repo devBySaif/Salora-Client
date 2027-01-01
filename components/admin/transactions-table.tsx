@@ -1,3 +1,7 @@
+"use client"
+
+import { useCallback, useEffect, useState } from "react"
+
 import {
   AdminTable,
   AdminTableBody,
@@ -123,6 +127,3 @@ export function TransactionsTable() {
     </AdminTable>
   )
 }
-"use client"
-
-import { useCallback, useEffect, useState } from "react"
