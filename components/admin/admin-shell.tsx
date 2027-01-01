@@ -46,6 +46,16 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const profileName = user?.name || "Admin"
   const profileInitial = profileName.charAt(0).toUpperCase()
 
+  const handleLogout = async () => {
+    await fetch("/api/auth/sign-out", {
+      method: "POST",
+      credentials: "include",
+      headers: { Origin: window.location.origin },
+    }).catch(() => undefined)
+    onNavigate?.()
+    window.location.assign("/sign-in")
+  }
+
   return (
     <div className="flex h-full flex-col justify-between bg-white">
       <div>
@@ -107,14 +117,14 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         </div>
 
-        <Link
-          href="/sign-in"
-          onClick={onNavigate}
+        <button
+          type="button"
+          onClick={handleLogout}
           className="mt-4 flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-medium text-[#B42318] transition-colors hover:bg-[#FEF3F2]"
         >
           <LogOut className="h-4 w-4" strokeWidth={1.8} />
           <span>Logout</span>
-        </Link>
+        </button>
       </div>
     </div>
   )

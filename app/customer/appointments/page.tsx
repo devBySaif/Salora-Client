@@ -161,9 +161,9 @@ export default function CustomerAppointmentsPage() {
                       <button
                         type="button"
                         onClick={() => payAppointment(appointment._id)}
-                        className="rounded-full bg-[#0F6258] px-3 py-1.5 text-[10px] font-medium text-white"
+                        className="cursor-pointer rounded-full bg-[#0F6258] px-3 py-1.5 text-[10px] font-medium text-white"
                       >
-                        Pay
+                        Pay Now
                       </button>
                     ) : (
                       <span className="text-[#98A2B3]">—</span>
