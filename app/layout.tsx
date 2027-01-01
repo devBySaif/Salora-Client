@@ -7,6 +7,15 @@ import { AuthToast } from "@/components/auth-toast"
 import { ToastProvider } from "@/components/toast-provider"
 import { cn } from "@/lib/utils";
 
+export const metadata = {
+  title: "Salora | SalonBook",
+  icons: {
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+}
+
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
 const playfair = Playfair_Display({
