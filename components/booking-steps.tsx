@@ -139,7 +139,7 @@ export function BookingSteps() {
                     ref={(element) => {
                       cardRefs.current[index] = element
                     }}
-                    className={`relative col-span-1 row-start-1 flex min-w-0 items-center gap-2 rounded-full bg-white p-2.5 transition-all duration-500 motion-reduce:transition-none sm:gap-3 sm:p-3 ${
+                    className={`interactive-card relative col-span-1 row-start-1 flex min-w-0 items-center gap-2 rounded-full bg-white p-2.5 transition-all duration-500 motion-reduce:transition-none sm:gap-3 sm:p-3 ${
                       isLeft ? "col-start-1" : "col-start-3"
                     } ${
                       isActive

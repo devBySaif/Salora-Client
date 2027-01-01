@@ -353,7 +353,7 @@ export function ServicesManagerDb() {
 
         <section
           ref={formRef}
-          className="order-1 rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7"
+          className="interactive-card order-1 rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7"
         >
           <h2 className="font-playfair text-2xl font-bold tracking-tight text-[#101828]">
             Add or update service

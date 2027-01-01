@@ -7,6 +7,49 @@
     transform: translateX(-50%);
   }
 
+  @keyframes home-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .home-reveal {
+    animation: home-reveal 650ms ease-out both;
+  }
+
+  .home-delay-1 {
+    animation-delay: 120ms;
+  }
+
+  .home-delay-2 {
+    animation-delay: 240ms;
+  }
+
+  .home-delay-3 {
+    animation-delay: 360ms;
+  }
+
+  .home-delay-4 {
+    animation-delay: 480ms;
+  }
+
+  .interactive-card {
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+    will-change: transform;
+  }
+
+  .interactive-card:hover,
+  .interactive-card:focus-within {
+    transform: translateY(-5px) scale(1.015);
+  }
+
   @keyframes profile-menu-in {
     from {
       opacity: 0;
@@ -45,6 +88,17 @@
 
   .profile-menu {
     animation: none;
+  }
+
+  .home-reveal,
+  .interactive-card {
+    animation: none;
+    transition: none;
+  }
+
+  .interactive-card:hover,
+  .interactive-card:focus-within {
+    transform: none;
   }
 }
 

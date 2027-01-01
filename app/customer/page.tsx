@@ -119,7 +119,7 @@ export default function CustomerOverviewPage() {
           {stats.map(({ label, value, icon: Icon }) => (
             <div
               key={label}
-              className="rounded-xl border border-[#EAECF0] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
+              className="interactive-card rounded-xl border border-[#EAECF0] bg-white p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)]"
             >
               <div className="flex items-start justify-between">
                 <p className="text-[10px] font-medium text-[#667085]">{label}</p>

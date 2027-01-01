@@ -148,7 +148,7 @@ export function ServicesBrowser({
             {visibleServices.map((service) => (
               <article
                 key={String(service._id ?? service.id ?? service.serviceName)}
-                className="overflow-hidden rounded-[11px] border border-[#e1e8e5] bg-white shadow-[0_2px_8px_rgba(16,24,40,0.04)]"
+                className="interactive-card overflow-hidden rounded-[11px] border border-[#e1e8e5] bg-white shadow-[0_2px_8px_rgba(16,24,40,0.04)]"
               >
                 <Link
                   href={`/services/${String(service._id ?? service.id ?? "")}`}

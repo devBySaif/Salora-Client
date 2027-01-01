@@ -4,6 +4,15 @@ import { redirect } from "next/navigation"
 import { auth, ensureMongoConnected } from "@/lib/auth"
 import { AdminShell } from "@/components/admin/admin-shell"
 
+export const metadata = {
+  title: "Salora | Admin Dashboard",
+  icons: {
+    icon: [{ url: "/logo.png", type: "image/png" }],
+    shortcut: "/logo.png",
+    apple: "/logo.png",
+  },
+}
+
 export const dynamic = "force-dynamic"
 
 export default async function AdminLayout({

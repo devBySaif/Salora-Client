@@ -43,7 +43,7 @@ export default function CustomerProfilePage() {
       </header>
 
       <div className="p-6 sm:p-8">
-        <section className="mx-auto max-w-[740px] rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7">
+        <section className="interactive-card mx-auto max-w-[740px] rounded-2xl border border-[#EAECF0] bg-white p-6 shadow-[0_1px_2px_rgba(16,24,40,0.04)] sm:p-7">
           <div className="flex items-center gap-4">
             <Avatar className="size-14">
               {image && <AvatarImage src={image} alt="" />}

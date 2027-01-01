@@ -54,7 +54,7 @@ function ReviewCards({ hidden = false }: { hidden?: boolean }) {
       {reviews.map((review, index) => (
         <article
           key={review.name}
-          className={`flex w-[236px] shrink-0 flex-col rounded-xl border bg-white px-4 py-3 sm:w-[236px] ${
+          className={`interactive-card flex w-[236px] shrink-0 flex-col rounded-xl border bg-white px-4 py-3 sm:w-[236px] ${
             index === 1
               ? "border-[#168477] shadow-[0_2px_5px_rgba(0,108,97,0.12)]"
               : "border-[#e1e8e5]"

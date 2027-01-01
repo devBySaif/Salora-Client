@@ -40,7 +40,7 @@ export default function Page() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#071b38]/55 via-[#09264c]/50 to-[#071b38]/65" />
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[610px] flex-col items-center">
+        <div className="home-reveal relative z-10 mx-auto flex w-full max-w-[610px] flex-col items-center">
           <h1 className="font-playfair text-[38px] leading-tight font-bold text-white sm:text-[42px]">
             Book your next fresh look
           </h1>
@@ -99,7 +99,7 @@ export default function Page() {
 
       <section
         id="categories"
-        className="relative z-20 mx-2 -mt-8 scroll-mt-14 rounded-t-[32px] border border-[#dce8ef] bg-[#e7efed] px-5 py-11 text-center shadow-[0_-1px_0_rgba(255,255,255,0.8)] sm:mx-0"
+        className="home-reveal home-delay-1 relative z-20 mx-2 -mt-8 scroll-mt-14 rounded-t-[32px] border border-[#dce8ef] bg-[#e7efed] px-5 py-11 text-center shadow-[0_-1px_0_rgba(255,255,255,0.8)] sm:mx-0"
       >
         <h2 className="font-playfair text-[31px] leading-tight font-bold text-[#101828]">
           Explore by category
@@ -113,7 +113,7 @@ export default function Page() {
             <button
               key={category.name}
               type="button"
-              className="group flex min-w-0 flex-col items-center"
+              className="interactive-card group flex min-w-0 flex-col items-center"
             >
               <span className="relative block h-[118px] w-full max-w-[112px] overflow-hidden rounded-t-[58px] rounded-b-[8px] bg-[#e7ecef] shadow-[0_2px_8px_rgba(16,24,40,0.08)]">
                 <Image
@@ -132,7 +132,7 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bg-[#f7faf8] px-5 py-12 sm:py-14">
+      <section className="home-reveal home-delay-2 bg-[#f7faf8] px-5 py-12 sm:py-14">
         <div className="mx-auto max-w-[1120px]">
           <div className="text-center">
             <h2 className="font-playfair text-[28px] leading-tight font-bold text-[#101828]">
@@ -165,8 +165,12 @@ export default function Page() {
         </div>
       </section>
 
-      <BookingSteps />
-      <Reviews />
+      <div className="home-reveal home-delay-3">
+        <BookingSteps />
+      </div>
+      <div className="home-reveal home-delay-4">
+        <Reviews />
+      </div>
     </main>
   )
 }
