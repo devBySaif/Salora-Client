@@ -106,7 +106,7 @@ export function ServiceBookingForm({
             value={date}
             onChange={(event) => setDate(event.target.value)}
             required
-            className="min-w-0 flex-1 bg-transparent text-[11px] text-[#344054] outline-none"
+            className="appointment-date-input min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none"
           />
         </div>
       </div>

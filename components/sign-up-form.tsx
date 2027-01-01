@@ -167,7 +167,7 @@ export function SignUpForm() {
                   autoComplete="name"
                   placeholder="Full name"
                   required
-                  className="h-full min-w-0 flex-1 bg-transparent text-[12px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
+                  className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-[#344054] outline-none placeholder:text-[#98a2b3]"
                 />
               </div>
             </div>

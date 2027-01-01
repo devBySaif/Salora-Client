@@ -50,6 +50,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #344054;
+  -webkit-box-shadow: 0 0 0 1000px #f5f9f7 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.appointment-date-input {
+  color-scheme: light;
+}
+
+.appointment-date-input::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  display: block;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);

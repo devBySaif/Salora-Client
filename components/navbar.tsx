@@ -134,7 +134,7 @@ export function Navbar({
         className,
       )}
     >
-      <div className="grid h-14 w-full grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-8">
+      <div className="grid h-14 w-full grid-cols-[1fr_auto] items-center px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/* Left: logo */}
         <div className="flex items-center justify-start">
           <Logo href={logoHref} />
@@ -322,7 +322,7 @@ export function Navbar({
                 onClick={closeMobile}
                 className={buttonVariants({
                   variant: "outline",
-                  className: "h-10 flex-1 rounded-full text-[15px] font-semibold",
+                  className: "h-10 flex-1 rounded-full border-[#dfe5e3] bg-white text-[15px] font-semibold text-[#101828] hover:bg-gray-50",
                 })}
               >
                 Sign In
