@@ -10,7 +10,10 @@ import { cn } from "@/lib/utils";
 export const metadata = {
   title: "Salora | SalonBook",
   icons: {
-    icon: "/logo.png",
+    icon: [
+      { url: "/logo.png", type: "image/png" },
+      { url: "/favicon.ico", type: "image/x-icon" },
+    ],
     shortcut: "/logo.png",
     apple: "/logo.png",
   },
