@@ -67,22 +67,23 @@ export default function CustomerAppointmentsPage() {
       toast.error(error instanceof Error ? error.message : "Cancel failed")
     }
 
-    const payAppointment = async (id: string) => {
-      try {
-        const response = await authFetch(
-          `${serverUrl}/api/payments/create-checkout-session`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ appointmentId: id }),
-          },
-        )
-        const result = await response.json()
-        if (!response.ok) throw new Error(result.message || "Checkout failed")
-        window.location.assign(result.url)
-      } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Checkout failed")
-      }
+  }
+
+  const payAppointment = async (id: string) => {
+    try {
+      const response = await authFetch(
+        `${serverUrl}/api/payments/create-checkout-session`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ appointmentId: id }),
+        },
+      )
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.message || "Checkout failed")
+      window.location.assign(result.url)
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Checkout failed")
     }
   }
 
