@@ -115,6 +115,7 @@ export default function CustomerAppointmentsPage() {
               <AdminTableHead>Price</AdminTableHead>
               <AdminTableHead>Appointment</AdminTableHead>
               <AdminTableHead>Payment</AdminTableHead>
+              <AdminTableHead>Pay</AdminTableHead>
               <AdminTableHead>Requested</AdminTableHead>
               <AdminTableHead className="text-right">Action</AdminTableHead>
             </AdminTableHeader>
@@ -154,6 +155,20 @@ export default function CustomerAppointmentsPage() {
                       {appointment.paymentStatus}
                     </StatusBadge>
                   </AdminTableCell>
+                  <AdminTableCell className="text-center">
+                    {appointment.status === "confirmed" &&
+                    appointment.paymentStatus === "unpaid" ? (
+                      <button
+                        type="button"
+                        onClick={() => payAppointment(appointment._id)}
+                        className="rounded-full bg-[#0F6258] px-3 py-1.5 text-[10px] font-medium text-white"
+                      >
+                        Pay
+                      </button>
+                    ) : (
+                      <span className="text-[#98A2B3]">—</span>
+                    )}
+                  </AdminTableCell>
                   <AdminTableCell className="text-xs text-[#667085]">
                     {new Date(appointment.createdAt).toLocaleDateString()}
                   </AdminTableCell>
@@ -167,16 +182,6 @@ export default function CustomerAppointmentsPage() {
                         Cancel
                       </button>
                     )}
-                    {appointment.status === "confirmed" &&
-                      appointment.paymentStatus === "unpaid" && (
-                        <button
-                          type="button"
-                          onClick={() => payAppointment(appointment._id)}
-                          className="rounded-full bg-[#0F6258] px-3 py-1.5 text-[10px] font-medium text-white"
-                        >
-                          Pay
-                        </button>
-                      )}
                   </AdminTableCell>
                 </AdminTableRow>
               ))}
