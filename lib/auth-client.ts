@@ -20,3 +20,16 @@ export async function getJwtToken() {
     if (response.error) return null
     return (response.data as { token?: string } | null)?.token ?? null
 }
+
+export async function authFetch(input: string, init: RequestInit = {}) {
+    const token = await getJwtToken().catch(() => null)
+    const headers = new Headers(init.headers)
+    if (token && !headers.has("Authorization")) {
+        headers.set("Authorization", `Bearer ${token}`)
+    }
+    return fetch(input, {
+        ...init,
+        credentials: "include",
+        headers,
+    })
+}

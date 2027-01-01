@@ -21,6 +21,7 @@ import {
 } from "@/components/admin/data-table"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { useToast } from "@/components/toast-provider"
+import { authFetch } from "@/lib/auth-client"
 
 type Appointment = {
   service: string
@@ -39,9 +40,7 @@ export default function CustomerOverviewPage() {
 
   const fetchAppointments = useCallback(async () => {
     try {
-      const response = await fetch(`${serverUrl}/api/appointments/customer`, {
-        credentials: "include",
-      })
+      const response = await authFetch(`${serverUrl}/api/appointments/customer`)
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || "Failed to load")
       setAppointments(

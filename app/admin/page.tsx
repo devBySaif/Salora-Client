@@ -12,6 +12,7 @@ import { useEffect, useState } from "react"
 import { AdminPageHeader } from "@/components/admin/admin-page-header"
 import { PendingRequestsTable } from "@/components/admin/pending-requests-table"
 import { StatCard } from "@/components/admin/stat-card"
+import { authFetch } from "@/lib/auth-client"
 
 export default function AdminOverviewPage() {
   const [stats, setStats] = useState({
@@ -27,12 +28,8 @@ export default function AdminOverviewPage() {
     const load = async () => {
       try {
         const [appointmentsResponse, servicesResponse] = await Promise.all([
-          fetch(`${serverUrl}/api/appointments/admin/all`, {
-            credentials: "include",
-          }),
-          fetch(`${serverUrl}/api/services/admin/all`, {
-            credentials: "include",
-          }),
+          authFetch(`${serverUrl}/api/appointments/admin/all`),
+          authFetch(`${serverUrl}/api/services/admin/all`),
         ])
         const appointments = await appointmentsResponse.json()
         const services = await servicesResponse.json()

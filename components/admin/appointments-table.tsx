@@ -20,6 +20,7 @@ import {
   type PaymentStatus,
 } from "@/lib/admin-data"
 import { useToast } from "@/components/toast-provider"
+import { authFetch } from "@/lib/auth-client"
 
 const appointmentVariant: Record<AppointmentStatus, StatusBadgeVariant> = {
   Pending: "warning",
@@ -51,9 +52,8 @@ export function AppointmentsTable() {
   const fetchAppointments = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/appointments/admin/all`,
-        { credentials: "include" },
       )
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || "Failed to load")
@@ -102,11 +102,10 @@ export function AppointmentsTable() {
 
   const updateStatus = async (id: string, status: AppointmentStatus) => {
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/appointments/${id}/admin-status`,
         {
           method: "PATCH",
-          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             status: status.toLowerCase(),

@@ -14,6 +14,7 @@ import {
 import { StatusBadge } from "@/components/admin/status-badge"
 import { type AdminUser } from "@/lib/admin-data"
 import { useToast } from "@/components/toast-provider"
+import { authFetch } from "@/lib/auth-client"
 import { cn } from "@/lib/utils"
 
 export function UsersTable() {
@@ -24,9 +25,8 @@ export function UsersTable() {
   const fetchUsers = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/users/admin/all`,
-        { credentials: "include" },
       )
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || "Failed to load")
@@ -59,11 +59,10 @@ export function UsersTable() {
 
   const toggleStatus = async (id: string, blocked: boolean) => {
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/users/${id}/block`,
         {
           method: "PATCH",
-          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ isBlocked: blocked }),
         },

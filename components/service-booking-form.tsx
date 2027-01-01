@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation"
 import { useState, type FormEvent } from "react"
 import { CalendarDays, Clock3, MessageSquareText } from "lucide-react"
 
-import { authClient } from "@/lib/auth-client"
+import { authClient, authFetch } from "@/lib/auth-client"
 import { useToast } from "@/components/toast-provider"
 
 const timeSlots = [
@@ -56,11 +56,10 @@ export function ServiceBookingForm({
 
     setSubmitting(true)
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:5000"}/api/appointments`,
         {
           method: "POST",
-          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             serviceId,

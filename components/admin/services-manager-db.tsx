@@ -16,6 +16,7 @@ import {
 } from "@/components/admin/data-table"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { useToast } from "@/components/toast-provider"
+import { authFetch } from "@/lib/auth-client"
 import {
   SERVICE_CATEGORIES,
   type AdminService,
@@ -88,9 +89,7 @@ export function ServicesManagerDb() {
   const fetchServices = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(`${serverUrl}/api/services/admin/all`, {
-        credentials: "include",
-      })
+      const response = await authFetch(`${serverUrl}/api/services/admin/all`)
       const result = await response.json()
       if (!response.ok) {
         throw new Error(result.message || "Failed to load services")
@@ -183,11 +182,10 @@ export function ServicesManagerDb() {
         image: imageUrl,
         status: form.status === "Active" ? "active" : "inactive",
       }
-      const response = await fetch(
+      const response = await authFetch(
         form.id ? `${serverUrl}/api/services/${form.id}` : `${serverUrl}/api/services`,
         {
           method: form.id ? "PUT" : "POST",
-          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         },
@@ -212,9 +210,8 @@ export function ServicesManagerDb() {
 
   const handleDelete = async (id: string) => {
     try {
-      const response = await fetch(`${serverUrl}/api/services/${id}`, {
+      const response = await authFetch(`${serverUrl}/api/services/${id}`, {
         method: "DELETE",
-        credentials: "include",
       })
       if (!response.ok) {
         const result = await response.json()

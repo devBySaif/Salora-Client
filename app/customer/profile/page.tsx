@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { useToast } from "@/components/toast-provider"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { authClient } from "@/lib/auth-client"
+import { authClient, authFetch } from "@/lib/auth-client"
 
 export default function CustomerProfilePage() {
   const toast = useToast()
@@ -20,9 +20,7 @@ export default function CustomerProfilePage() {
   useEffect(() => {
     const loadProfile = async () => {
       try {
-        const response = await fetch(`${serverUrl}/api/profile`, {
-          credentials: "include",
-        })
+        const response = await authFetch(`${serverUrl}/api/profile`)
         const result = await response.json()
         if (!response.ok) throw new Error(result.message || "Failed to load")
         setName(result.name || "")
@@ -86,9 +84,8 @@ export default function CustomerProfilePage() {
                   }
                   imageUrl = uploadResult.url
                 }
-                const response = await fetch(`${serverUrl}/api/profile`, {
+                const response = await authFetch(`${serverUrl}/api/profile`, {
                   method: "PATCH",
-                  credentials: "include",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({ name, phone, image: imageUrl }),
                 })

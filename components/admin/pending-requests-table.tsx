@@ -17,6 +17,7 @@ import {
   type PendingRequest,
 } from "@/lib/admin-data"
 import { useToast } from "@/components/toast-provider"
+import { authFetch } from "@/lib/auth-client"
 
 export function PendingRequestsTable() {
   const toast = useToast()
@@ -28,9 +29,7 @@ export function PendingRequestsTable() {
   const fetchRequests = useCallback(async () => {
     setLoading(true)
     try {
-      const response = await fetch(`${serverUrl}/api/appointments/admin/all`, {
-        credentials: "include",
-      })
+      const response = await authFetch(`${serverUrl}/api/appointments/admin/all`)
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || "Failed to load")
       setRequests(
@@ -63,11 +62,10 @@ export function PendingRequestsTable() {
 
   const handleConfirm = async (id: string) => {
     try {
-      const response = await fetch(
+      const response = await authFetch(
         `${serverUrl}/api/appointments/${id}/admin-status`,
         {
           method: "PATCH",
-          credentials: "include",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ status: "confirmed" }),
         },
